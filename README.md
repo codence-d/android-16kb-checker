@@ -1,0 +1,24 @@
+# Android 16 KB checker
+
+**Which native libraries in your Android app do not work with 16 KB memory pages, and why?** Free, one page, nothing to install, nothing uploaded.
+
+**[Open the checker](https://codence-d.github.io/android-16kb-checker/)** and choose an APK, AAB, AAR or `.so`.
+
+![The checker's list for an app with old libraries](docs/img/check.png)
+
+It looks at:
+
+- the alignment of each loaded part, in the header and in the real layout;
+- read-only and writable memory that share a 16 KB page;
+- RELRO, the memory that Android locks after loading. In our sample, 46 of 232 libraries have the right alignment and fail only here;
+- in an APK, uncompressed libraries that do not start on a 16 KB boundary.
+
+It also warns when a library changes memory pages and never asks the phone how big they are.
+
+It reads the file. It does not run your app, so a library that passes can still have code that assumes 4 KB. Test on a 16 KB device or emulator.
+
+**[No source code? What works, and what does not](https://codence-d.github.io/android-16kb-checker/no-source-code.html)**: free fixes first, then the results with [232 real libraries](docs/results.csv).
+
+The picture shows our paid tool, [SoFold](https://codence-d.itch.io/sofold), which has the same list and also fixes the libraries. The checker tells you, before you pay, if SoFold can fix yours.
+
+The checker is `docs/index.html`, one file without dependencies, under the MIT license. Made by MetaBuff with Claude, an AI model by Anthropic. Not made by Google.

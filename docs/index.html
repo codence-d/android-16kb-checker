@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Will my Android app load with 16 KB pages? Free checker</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f2,#17181c);--card:light-dark(#fff,#212329);--ink:light-dark(#1d1e22,#eceae4);--dim:light-dark(#5b5d66,#a9abb3);--line:light-dark(#d5d3cc,#3a3d46);--go:light-dark(#1f5fbf,#8ab8ff);--bad:light-dark(#a3261c,#ff9d92);--ok:light-dark(#1c6b3a,#83d6a0)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 1rem 3rem}
+h1{font-size:1.75rem;line-height:1.2;margin:0 0 .5rem}
+p{margin:.5rem 0}.dim{color:var(--dim)}a{color:var(--go)}
+#drop{margin:1.5rem 0;padding:1.75rem 1rem;border:2px dashed var(--line);border-radius:12px;background:var(--card);text-align:center}
+#drop.over{border-color:var(--go)}
+button,.pick{display:inline-block;font:inherit;font-weight:600;padding:.6rem 1.1rem;border-radius:8px;border:1px solid var(--go);background:var(--go);color:var(--card);cursor:pointer;margin:.25rem 0}
+button:disabled{opacity:.5;cursor:default}
+.pick:focus-within,button:focus-visible{outline:3px solid var(--go);outline-offset:3px}
+.pick input{position:absolute;width:1px;height:1px;opacity:0}
+#result{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.25rem}
+#count{font-size:1.5rem;font-weight:700;line-height:1.25;margin:0 0 .5rem}
+ul{list-style:none;margin:.75rem 0;padding:0}li{padding:.6rem 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+li b{margin-right:.5rem}li .state{font-weight:600}li p{margin:.15rem 0 0;font-size:.9375rem}
+.stop{color:var(--bad)}.ok{color:var(--ok)}
+</style>
+</head>
+<body>
+<main>
+<h1>Will your Android app load with 16 KB pages?</h1>
+<p>Choose your APK, AAB, AAR or .so files. This page tells you which native libraries do not work with 16 KB memory pages, and why. It also checks RELRO, as Google asks, which a look at the alignment alone leaves out.</p>
+<p class="dim">Everything happens on this computer. Nothing is uploaded, and your files are not changed.</p>
+<div id="drop">
+<label class="pick">Choose files<input type="file" id="files" multiple accept=".apk,.aab,.aar,.so,.zip,.jar"></label>
+<p class="dim">APK, AAB, AAR or .so. You can also drop them here.</p>
+</div>
+<section id="result" aria-live="polite" hidden>
+<p id="count"></p>
+<p id="note" class="dim"></p>
+<button id="go" hidden>Fix and save</button>
+<p id="done" role="status"></p>
+<ul id="list"></ul>
+</section>
+<p class="dim">Free, by MetaBuff. <a href="https://codence-d.itch.io/sofold">SoFold</a>, our paid tool, fixes the libraries this page says can be fixed, without their source code.</p>
+</main>
+<script>/* SoFold, the part that reads: will this Android library load on a phone with 16 KB memory pages, and can it be fixed without its source? No dependencies. */
+const P4 = 0x1000, P16 = 0x4000;
+const up = (n, a) => Math.ceil(n / a) * a, down = (n, a) => Math.floor(n / a) * a;
+const T = { LOAD: 1, DYNAMIC: 2, NOTE: 4, PHDR: 6, TLS: 7, STACK: 0x6474e551, RELRO: 0x6474e552 };
+const MACHINE = { 183: { abi: 'arm64-v8a', relative: 1027, irelative: 1032, jump: 1026 }, 62: { abi: 'x86_64', relative: 8, irelative: 37, jump: 7 } };
+const writable = p => p.flags & 2;
+class Refuse extends Error {}
+
+function view(b) {
+  const d = new DataView(b.buffer, b.byteOffset, b.byteLength), big = o => d.getBigUint64(o, true);
+  return {
+    u8: o => d.getUint8(o), u16: o => d.getUint16(o, true), u32: o => d.getUint32(o, true), big,
+    u64(o) { const v = big(o); if (v > 0xffffffffffffn) throw new Refuse('It holds an address that makes no sense. It may be damaged or protected.'); return Number(v); },
+    set16: (o, v) => d.setUint16(o, v, true), set32: (o, v) => d.setUint32(o, v, true), set64: (o, v) => d.setBigUint64(o, BigInt.asUintN(64, BigInt(v)), true),
+    add64(o, v) { this.set64(o, big(o) + BigInt(v)); }
+  };
+}
+
+/* Returns null for 32-bit libraries and other processors: the 16 KB rule is only about arm64-v8a and x86_64. */
+function read(b) {
+  if (b.length < 64 || b[0] !== 0x7f || b[1] !== 0x45 || b[2] !== 0x4c || b[3] !== 0x46) throw new Refuse('This is not a native library.');
+  const v = view(b), machine = MACHINE[v.u16(18)], ph = [], sh = [];
+  if (b[4] !== 2 || !machine) return null;
+  for (let i = 0, o = v.u64(32); i < v.u16(56); i++, o += 56) ph.push({ type: v.u32(o), flags: v.u32(o + 4), offset: v.u64(o + 8), vaddr: v.u64(o + 16), filesz: v.u64(o + 32), memsz: v.u64(o + 40), align: v.u64(o + 48) });
+  for (let i = 0, o = v.u64(40); o && i < v.u16(60) && o + 64 <= b.length; i++, o += 64) sh.push({ at: o, type: v.u32(o + 4), flags: v.u32(o + 8), addr: v.u64(o + 16), offset: v.u64(o + 24), size: v.u64(o + 32), align: v.u64(o + 48) });
+  const loads = ph.filter(p => p.type === T.LOAD && p.memsz);
+  if (!loads.length) throw new Refuse('There is nothing to load in it.');
+  loads.forEach((p, i) => { if (p.offset + p.filesz > b.length || p.filesz > p.memsz || i && p.vaddr < loads[i - 1].vaddr + loads[i - 1].memsz) throw new Refuse('Its parts overlap or end after the file does. It may be damaged or protected.'); });
+  return { v, machine, ph, sh, loads, relro: ph.find(p => p.type === T.RELRO && p.memsz), dynamic: ph.find(p => p.type === T.DYNAMIC), type: v.u16(16) };
+}
+
+/* After loading, the phone locks whole pages. True if the 16 KB page at one end of the locked part also has data that the library still writes to. */
+function locksTooMuch({ loads, relro }) {
+  const z = relro.vaddr + relro.memsz, hit = (from, to) => from < to && loads.some(p => writable(p) && p.vaddr < to && p.vaddr + p.memsz > from);
+  return { start: hit(down(relro.vaddr, P16), down(relro.vaddr, P4)), end: hit(up(z, P4), up(z, P16)) };
+}
+
+/* What a phone with 16 KB pages objects to, in this library as it is. Empty = it loads. */
+function problems(e) {
+  const out = [], { loads } = e;
+  if (loads.some(p => p.align < P16 || (p.offset - p.vaddr) % P16)) out.push('pages');
+  if (loads.some((p, i) => i && p.flags !== loads[i - 1].flags && down(p.vaddr, P16) < loads[i - 1].vaddr + loads[i - 1].memsz)) out.push('shared');
+  if (e.relro) { const l = locksTooMuch(e); if (l.start || l.end) out.push('relro'); }
+  return out;
+}
+
+/* Throws Refuse when this library is outside what the method can move. */
+function canFix(e) {
+  const { loads, sh, dynamic } = e, first = loads.findIndex(writable), last = loads[loads.length - 1], end = last.vaddr + last.memsz;
+  if (e.type !== 3) throw new Refuse('This is a program, not a library.');
+  if (!dynamic || !sh.some(s => s.type === 6 && s.offset === dynamic.offset && s.size === dynamic.filesz)) throw new Refuse('Its section list is missing or was changed. Current Android does not load it, with any page size.');
+  if (loads[0].vaddr || loads[0].offset) throw new Refuse('It does not start at address 0. It may be protected.');
+  if (loads.some(p => (p.flags & 3) === 3)) throw new Refuse('It has memory that can be written and run at once. It is probably packed or protected.');
+  if (!first || first > 0 && loads.slice(first).some(p => !writable(p))) throw new Refuse('Its read-only and writable parts are mixed. A packer or a patching tool was probably used on it.');
+  const border = first < 0 ? up(end, P16) : down(loads[first].vaddr, P4), before = first < 0 ? 0 : loads[first - 1].vaddr + loads[first - 1].memsz;
+  if (up(before, P4) > border) throw new Refuse('Its read-only and writable parts share even a 4 KB page.');
+  const move = down(border, P16) < up(before, P4) ? P16 - border % P16 : 0; // 0 when the border is already clean
+  if (move && sh.some(s => s.flags & 2 && s.align > P4 && move % s.align)) throw new Refuse('A part of it needs a stricter position than this method can keep.');
+  return { move, end };
+}
+
+/* The dynamic section, read from `b` where file position = address, or through `at` when it is not. */
+function dynamicOf(v, dynamic, at) {
+  const value = new Map(), place = new Map();
+  for (let p = at(dynamic.vaddr), z = p + dynamic.filesz; p < z; p += 16) { const t = v.u64(p); if (!t) break; value.set(t, v.big(p + 8)); place.set(t, p + 8); }
+  return { place, get: t => value.has(t) ? Number(value.get(t)) : 0, tags: [...value.keys()] };
+}
+
+function symbolCount(v, hash, gnu) {
+  if (hash) return v.u32(hash + 4);
+  if (!gnu) return 0;
+  const n = v.u32(gnu), from = v.u32(gnu + 4), buckets = gnu + 16 + v.u32(gnu + 8) * 8, chain = buckets + n * 4;
+  let last = 0;
+  for (let i = 0; i < n; i++) last = Math.max(last, v.u32(buckets + i * 4));
+  if (last < from) return from;
+  while (!(v.u32(chain + (last - from) * 4) & 1)) last++;
+  return last + 1;
+}
+
+/* True when the library changes memory pages by itself and never asks the phone how big a page is. */
+function assumesPages(b, e) {
+  const at = a => { const p = e.loads.find(p => a >= p.vaddr && a < p.vaddr + p.filesz); if (!p) throw new Refuse('Its dynamic section points outside the file.'); return a - p.vaddr + p.offset; };
+  const d = dynamicOf(e.v, e.dynamic, at), opt = t => d.get(t) && at(d.get(t)), names = opt(5), table = opt(6), used = new Set();
+  for (let i = 1, n = symbolCount(e.v, opt(4), opt(0x6ffffef5)); i < n; i++) {
+    const s = table + i * 24; if (e.v.u16(s + 6)) continue;
+    let a = names + e.v.u32(s), z = a; while (b[z]) z++; used.add(String.fromCharCode(...b.subarray(a, Math.min(z, a + 40))));
+  }
+  return ['mprotect', 'munmap', 'madvise'].some(n => used.has(n)) && !['sysconf', 'getpagesize', 'getauxval'].some(n => used.has(n));
+}
+
+/* One library: { abi, ok, problems, fixable, refusal, pages }, or null when the rule is not about it. */
+function check(b) {
+  const guard = f => { try { return f(); } catch (x) { if (x instanceof RangeError) throw new Refuse('It is damaged: it points outside the file.'); throw x; } };
+  return guard(() => {
+    const e = read(b); if (!e) return null;
+    const r = { abi: e.machine.abi, problems: problems(e), fixable: false, refusal: '', pages: false };
+    r.ok = !r.problems.length;
+    try { if (!r.ok) { guard(() => canFix(e)); r.fixable = true; } r.pages = guard(() => assumesPages(b, e)); } catch (x) { if (!(x instanceof Refuse)) throw x; r.refusal = x.message; }
+    return r;
+  });
+}
+
+if (typeof module !== 'undefined') module.exports = { P4, P16, T, up, down, writable, Refuse, view, read, locksTooMuch, problems, canFix, dynamicOf, symbolCount, check };
+</script>
+<script>/* Reads and writes ZIP files (APK, AAB and AAR are ZIPs). Taken from FileFold, our own. */
+const CRC = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n; });
+function crc32(bytes) { let c = -1; for (let i = 0; i < bytes.length; i++) c = CRC[(c ^ bytes[i]) & 255] ^ (c >>> 8); return (c ^ -1) >>> 0; }
+
+async function readZip(blob) {
+  const tail = new DataView(await blob.slice(Math.max(0, blob.size - 65557)).arrayBuffer());
+  let e = tail.byteLength - 22;
+  while (e >= 0 && tail.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('This is not an APK, AAB, AAR, ZIP or .so file, or it is damaged.');
+  const count = tail.getUint16(e + 10, true), size = tail.getUint32(e + 12, true), start = tail.getUint32(e + 16, true);
+  if (count === 0xFFFF || start === 0xFFFFFFFF) throw new Error('This ZIP uses the ZIP64 format (65,535 files or more, or over 4 GB). Unzip it and choose the .so files instead.');
+  const dir = new DataView(await blob.slice(start, start + size).arrayBuffer()), out = [];
+  for (let i = 0, p = 0; i < count; i++) {
+    if (p + 46 > dir.byteLength || dir.getUint32(p, true) !== 0x02014b50) throw new Error('The ZIP index is damaged.');
+    const flags = dir.getUint16(p + 8, true), method = dir.getUint16(p + 10, true), crc = dir.getUint32(p + 16, true);
+    const packed = dir.getUint32(p + 20, true), length = dir.getUint32(p + 24, true), at = dir.getUint32(p + 42, true);
+    const n = dir.getUint16(p + 28, true), skip = n + dir.getUint16(p + 30, true) + dir.getUint16(p + 32, true);
+    const path = new TextDecoder().decode(new Uint8Array(dir.buffer, p + 46, n)).replace(/\\/g, '/');
+    p += 46 + skip;
+    if (path.endsWith('/')) continue;
+    if (flags & 1) throw new Error('This ZIP has a password.');
+    if (method !== 0 && method !== 8) throw new Error('"' + path + '" uses a compression method this tool cannot read.');
+    const start = async () => { const h = new DataView(await blob.slice(at, at + 30).arrayBuffer()); return at + 30 + h.getUint16(26, true) + h.getUint16(28, true); };
+    out.push({
+      path, size: length, stored: !method, start, blob: async () => {
+        const from = await start(), raw = blob.slice(from, from + packed);
+        const data = method ? await new Response(raw.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob() : raw;
+        if (data.size !== length || crc32(new Uint8Array(await data.arrayBuffer())) !== crc) throw new Error('"' + path + '" is damaged inside the ZIP.');
+        return data;
+      }
+    });
+  }
+  return out;
+}
+
+async function writeZip(entries, onStep) {
+  const parts = [], index = [];
+  let at = 0;
+  for (const [i, { path, blob, squeeze }] of entries.entries()) {
+    const name = new TextEncoder().encode(path), crc = crc32(new Uint8Array(await blob.arrayBuffer()));
+    let data = blob, method = 0;
+    if (squeeze) {
+      const small = await new Response(blob.stream().pipeThrough(new CompressionStream('deflate-raw'))).blob();
+      if (small.size < blob.size) { data = small; method = 8; }
+    }
+    const h = new DataView(new ArrayBuffer(30));
+    [[0, 0x04034b50, 4], [4, 20], [6, 0x800], [8, method], [12, 0x21], [14, crc, 4], [18, data.size, 4], [22, blob.size, 4], [26, name.length]].forEach(([o, v, n]) => n ? h.setUint32(o, v, true) : h.setUint16(o, v, true));
+    const c = new DataView(new ArrayBuffer(46));
+    [[0, 0x02014b50, 4], [4, 20], [6, 20], [8, 0x800], [10, method], [14, 0x21], [16, crc, 4], [20, data.size, 4], [24, blob.size, 4], [28, name.length], [42, at, 4]].forEach(([o, v, n]) => n ? c.setUint32(o, v, true) : c.setUint16(o, v, true));
+    parts.push(h.buffer, name, data);
+    index.push(c.buffer, name);
+    at += 30 + name.length + data.size;
+    if (onStep) onStep('Writing', i + 1, entries.length);
+  }
+  const dir = new Blob(index), end = new DataView(new ArrayBuffer(22));
+  [[0, 0x06054b50, 4], [8, entries.length], [10, entries.length], [12, dir.size, 4], [16, at, 4]].forEach(([o, v, n]) => n ? end.setUint32(o, v, true) : end.setUint16(o, v, true));
+  return new Blob([...parts, dir, end.buffer], { type: 'application/zip' });
+}
+
+if (typeof module !== 'undefined') module.exports = { readZip, writeZip, crc32 };
+</script>
+<script>/* What is inside the files the user chose, and the ZIP that comes out. */
+if (typeof module !== 'undefined') Object.assign(globalThis, require('./elf.js'), require('./zip.js'));
+const WHY = {
+  pages: 'Built for 4 KB pages.',
+  shared: 'Read-only and writable parts share a 16 KB page, so changing the alignment value in its header is not enough.',
+  relro: 'It passes the usual alignment check, but it locks memory that it still writes to. Android 17 refuses it.'
+};
+const why = r => r.problems.includes('pages') ? WHY.pages + (r.problems.includes('shared') ? ' ' + WHY.shared : '') : WHY[r.problems[0]];
+const bytesOf = async blob => new Uint8Array(await blob.arrayBuffer());
+
+async function openPackage(file, onStep) {
+  const magic = await bytesOf(file.slice(0, 4)), single = magic[0] === 0x7f && magic[1] === 0x45;
+  const entries = single ? [{ path: file.name, size: file.size, blob: async () => file }] : await readZip(file);
+  const pack = { name: file.name, entries, rebuild: /\.(aar|jar)$/i.test(file.name), libs: [], other: 0, loose: 0 }, found = entries.filter(f => /\.so$/i.test(f.path) || single);
+  for (const [i, entry] of found.entries()) {
+    if (onStep) await onStep(i + 1, found.length);
+    let r; try { r = check(await bytesOf(await entry.blob())); } catch (x) { if (!(x instanceof Refuse)) throw x; r = { abi: (entry.path.match(/arm64-v8a|x86_64/) || [''])[0], ok: false, problems: [], fixable: false, refusal: x.message }; }
+    if (!r) { pack.other++; continue; }
+    if (/\.apk$/i.test(file.name) && entry.stored && await entry.start() % P16) pack.loose++;
+    pack.libs.push({ entry, name: entry.path.split(/[\\/]/).pop(), ...r });
+  }
+  return pack;
+}
+
+if (typeof module !== 'undefined') module.exports = { openPackage, fixPackages, why };
+</script>
+<script>
+const GUIDE = /*GUIDE*/'', SHOP = 'https://codence-d.itch.io/sofold';
+const $ = id => document.getElementById(id), some = (n, one, many) => n.toLocaleString('en') + ' ' + (n === 1 ? one : many);
+const breathe = () => new Promise(r => setTimeout(r)); // lets the page paint between two libraries
+let packs = [], turn = 0;
+function row(lib) {
+  const li = document.createElement('li'), add = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; li.append(e, ' '); };
+  add('b', lib.name); add('span', lib.abi + ' · ', 'dim');
+  add('span', lib.ok ? 'Ready' : lib.fixable ? 'Fails · can be fixed' : 'Fails · cannot be fixed', 'state ' + (lib.ok ? 'ok' : 'stop'));
+  if (!lib.ok) add('p', lib.fixable ? why(lib) : lib.refusal);
+  if (lib.pages) add('p', 'It changes memory pages by itself and never asks the phone how big they are. Test it with care.', 'stop');
+  $('list').append(li);
+}
+async function choose(files) {
+  const mine = ++turn, step = async (i, n) => { if (mine === turn && i % 5 === 1) { $('count').textContent = 'Checking ' + i + ' of ' + n + '…'; await breathe(); } };
+  packs = []; $('result').hidden = false; $('list').replaceChildren(); $('done').textContent = $('note').textContent = ''; $('go').hidden = true; $('count').className = ''; $('count').textContent = 'Reading…';
+  try {
+    const found = []; for (const f of files) try { found.push(await openPackage(f, step)); } catch (e) { throw new Error(f.name + ': ' + e.message); }
+    if (mine !== turn) return;
+    packs = found;
+    const libs = packs.flatMap(p => p.libs), bad = libs.filter(l => !l.ok), can = bad.filter(l => l.fixable), other = packs.reduce((n, p) => n + p.other, 0), loose = packs.reduce((n, p) => n + p.loose, 0);
+    $('count').textContent = !libs.length ? 'No arm64-v8a or x86_64 libraries here: the 16 KB rule does not touch these files' : !bad.length ? (libs.length === 1 ? 'This library is' : 'All ' + libs.length + ' libraries are') + ' ready for 16 KB pages' : bad.length + ' of ' + some(libs.length, 'library fails', 'libraries fail') + ' with 16 KB pages. SoFold can fix ' + (can.length === bad.length ? (can.length === 1 ? 'it' : 'all of them') : can.length) + '.';
+    $('count').className = bad.length ? 'stop' : 'ok';
+    $('note').textContent = [other ? some(other, 'library', 'libraries') + ' for other processors not listed: the rule is only about arm64-v8a and x86_64.' : '', loose ? 'Inside the APK, ' + some(loose, 'library does', 'libraries do') + ' not start on a 16 KB boundary. That comes from the packaging: build with Android Gradle plugin 8.5.1 or newer, or run zipalign -P 16.' : ''].filter(Boolean).join(' ');
+    bad.concat(libs.filter(l => l.ok)).forEach(row);
+    $('go').hidden = !can.length;
+    if (can.length && !GUIDE) { $('go').hidden = true; const a = document.createElement('a'); a.href = SHOP; a.className = 'pick'; a.target = '_blank'; a.rel = 'noopener'; a.style.color = 'var(--card)'; a.style.textDecoration = 'none'; a.textContent = 'Fix ' + (can.length === 1 ? 'it' : 'them') + ' with SoFold'; $('done').append(a); }
+  } catch (e) { if (mine === turn) { $('count').className = 'stop'; $('count').textContent = 'This file cannot be read'; $('note').textContent = e.message; } }
+}
+$('files').onchange = e => { const l = [...e.target.files]; e.target.value = ''; if (l.length) choose(l); };
+addEventListener('dragover', e => { e.preventDefault(); $('drop').classList.add('over'); });
+addEventListener('dragleave', () => $('drop').classList.remove('over'));
+addEventListener('drop', e => { e.preventDefault(); $('drop').classList.remove('over'); const l = [...e.dataTransfer.files]; if (l.length) choose(l); });
+$('go').onclick = async () => {
+  const mine = turn; $('go').disabled = true;
+  try {
+    const made = await fixPackages(packs, GUIDE, async (i, n) => { if (mine === turn) $('done').textContent = 'Fixing ' + i + ' of ' + n + '…'; await breathe(); });
+    if (mine !== turn) return;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(made.zip); a.download = packs[0].name.replace(/\.\w+$/, '') + '-16kb.zip'; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    $('done').textContent = 'Saved ' + a.download + ' with ' + some(made.count, 'fixed library', 'fixed libraries') + '. REPORT.txt inside says where to put ' + (made.count === 1 ? 'it' : 'them') + '. Test your app before you publish it.';
+  } catch (e) { if (mine === turn) $('done').textContent = 'Something went wrong: ' + e.message; }
+  finally { $('go').disabled = false; }
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+title: Android 16 KB checker
+description: Free page that tells you which native libraries in an APK, AAB or AAR do not work with 16 KB memory pages, and why.
+theme: jekyll-theme-primer
+plugins:
+  - jekyll-sitemap
+defaults:
+  - scope: { path: "no-source-code.md" }
+    values:
+      title: "Your .so is not ready for 16 KB pages and you have no source code: what works"
+      description: Free fixes to try first, why changing the alignment value is not enough, and the results with 232 real libraries.
