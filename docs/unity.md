@@ -61,7 +61,9 @@ We took 39 arm64 libraries from the two releases of Daggerfall Unity, from Open 
 
 The checker said the same as the computer for all 39. [The whole list](unity.csv), with the SHA-256 of each file.
 
-**What this does not show.** We loaded the libraries. We did not play the games, use a real phone or upload anything to Google Play. A library that loads can still have code that assumes pages of 4 KB. Test your app on a 16 KB device or emulator. The Photon Voice files come from public projects on GitHub, and the version is the one in the change log next to each file. Measured on 1 January 2027.
+**One whole game.** We put the fixed libraries in Daggerfall Unity 1.1.1.3, made with Unity 2022.3.30f1, and opened it in Google's emulator: Android 17, 16 KB pages. It started without a warning and reached its first screen, which asks for the data of the original game. With its own libraries, Android showed the warning “This app isn't 16 KB compatible”, and the game did not start. That emulator translates arm64 code. On a phone, Android's [compatibility mode](https://developer.android.com/about/versions/16/behavior-changes-all) may let the old one start, after the warning.
+
+**What this does not show.** We did not play the games, use a real phone or upload anything to Google Play. A library that loads can still have code that assumes pages of 4 KB. Test your app on a 16 KB device or emulator. The Photon Voice files come from public projects on GitHub, and the version is the one in the change log next to each file. Measured on 1 January 2027.
 
 SoFold is our paid tool, $19 once, for old libraries that nobody will update. For the files on this page you do not need it: Unity and Photon have already fixed them.
 

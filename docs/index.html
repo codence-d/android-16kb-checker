@@ -103,6 +103,7 @@ function canFix(e) {
   if (loads[0].vaddr || loads[0].offset) throw new Refuse('It does not start at address 0. It may be protected.');
   if (loads.some(p => (p.flags & 3) === 3)) throw new Refuse('It has memory that can be written and run at once. It is probably packed or protected.');
   if (!first || first > 0 && loads.slice(first).some(p => !writable(p))) throw new Refuse('Its read-only and writable parts are mixed. A packer or a patching tool was probably used on it.');
+  if (loads.some((p, i) => i && p.vaddr - loads[i - 1].vaddr - loads[i - 1].memsz > Math.max(p.align, 1 << 20))) throw new Refuse('It is packed: it unpacks itself when it loads. Only its maker can fix it.');
   const border = first < 0 ? up(end, P16) : down(loads[first].vaddr, P4), before = first < 0 ? 0 : loads[first - 1].vaddr + loads[first - 1].memsz;
   if (up(before, P4) > border) throw new Refuse('Its read-only and writable parts share even a 4 KB page.');
   const move = down(border, P16) < up(before, P4) ? P16 - border % P16 : 0; // 0 when the border is already clean
@@ -219,7 +220,7 @@ if (typeof module !== 'undefined') Object.assign(globalThis, require('./elf.js')
 const WHY = {
   pages: 'Built for 4 KB pages.',
   shared: 'Read-only and writable parts share a 16 KB page, so changing the alignment value in its header is not enough.',
-  relro: 'It passes the usual alignment check, but it locks memory that it still writes to. Android 17 refuses it.'
+  relro: 'It passes the usual alignment check, but it locks memory that it still writes to. Android 17 says that the app is not 16 KB compatible.'
 };
 const why = r => r.problems.includes('pages') ? WHY.pages + (r.problems.includes('shared') ? ' ' + WHY.shared : '') : WHY[r.problems[0]];
 const bytesOf = async blob => new Uint8Array(await blob.arrayBuffer());

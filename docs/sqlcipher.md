@@ -63,13 +63,24 @@ Now the first part ends before `0x334000`, where a page starts, and the locked p
 
 | | 4 KB pages | 16 KB pages |
 |---|---|---|
-| Original | `9292/147930/39393938323434` and `15000.750000` | Does not load |
+| Original | `9292/147930/39393938323434` and `15000.750000` | Does not load without the compatibility mode (below) |
 | Fixed | `9292/147930/39393938323434` and `15000.750000` | `9292/147930/39393938323434` and `15000.750000` |
+
+## In a whole app
+
+We made a small app with the whole 4.5.0 package, Java part included. It creates an encrypted database, writes 20,000 rows, closes it, opens it again, and tries a wrong password. We ran it in Google's emulator, Android 17 with 16 KB pages, on x86_64:
+
+| Library | What happens |
+|---|---|
+| Original | It works, in Android's compatibility mode. The user sees a warning: “This app isn't 16 KB compatible” |
+| Original, with that mode off (`android:pageSizeCompat="disabled"`) | `UnsatisfiedLinkError`: the library does not load |
+| Fixed | It works, without a warning. The data is the same after opening it again, and the wrong password is rejected |
+
+The fixed arm64 library gave the same result in that emulator, which translates arm64 code.
 
 ## What this does not show
 
-- We did not open an encrypted database, and we did not go through the Java part of the package.
-- It was an emulated computer, not a phone, and not a whole app. We did not upload anything to Play Console.
+- They were emulators, not a phone. We did not upload anything to Play Console.
 - One library is one example. [Results for 232](results.csv), and [what to try when you have no source code](no-source-code.html).
 
 Measured on 1 January 2027.

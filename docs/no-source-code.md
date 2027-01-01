@@ -4,6 +4,10 @@ Google says that from 1 February 2027 you will not be able to release app update
 
 **First, find out which library it is.** The [free checker](./) reads your APK, AAB, AAR or `.so` in your browser and gives the reason for each. Nothing is uploaded.
 
+## Do you have to do anything?
+
+Android 16 and later can still start an app with old libraries on a phone with 16 KB pages. It uses a [compatibility mode](https://developer.android.com/about/versions/16/behavior-changes-all), and the user sees a warning: “This app isn't 16 KB compatible”. So your app may not crash. The rule for updates on Google Play is a separate thing. If you publish outside Google Play, and the warning is fine for you, you can wait.
+
 ## Try these first. They are free
 
 1. **Update the library.** Many makers published a 16 KB version in 2025. Look in the release notes, and check the new version before you build: the newest one is not always ready. The fixed version can also have another name: [SQLCipher](sqlcipher.md) does. If your app is made with Unity, see [which update fixes each file](unity.md).
@@ -15,15 +19,18 @@ Google says that from 1 February 2027 you will not be able to release app update
 
 ## Why changing the alignment value is not enough
 
-Several free scripts write 16 KB in the header of the library (`p_align`) and change nothing else. We did the same with 132 arm64 libraries and loaded them with the loader of Android 17, on an emulated ARM64 computer with 16 KB pages.
+Several free scripts write 16 KB in the header of the library (`p_align`) and change nothing else. We did the same with 232 libraries, and loaded them on Android 17 with 16 KB pages, without the compatibility mode.
 
-| | Libraries that load, of 132 |
-|---|---|
-| As they were | 9 |
-| With only the header changed | 9 |
-| Fixed with [SoFold](https://codence-d.itch.io/sofold) | 129 |
+| Libraries that load | arm64, of 132 | x86_64, of 100 |
+|---|---|---|
+| As they were | 9 | 0 |
+| With only the header changed | 9 | 0 |
+| Fixed with [SoFold](https://codence-d.itch.io/sofold) | 130 | 97 |
+| As they were, with 4 KB pages | 130 | 97 |
 
-The other 3 fail in our test setup before the fix too, even with 4 KB pages. Two more libraries were ready from the start, but each needs another one of its package that was not.
+This is Google's own emulator, except for the header test with arm64: that one ran on an emulated ARM64 computer of ours, with the loader of Android 17. The other 5 libraries do not load with 4 KB pages either: AMap 6.5.0 (both files), one part of Microsoft's Speech SDK that needs GStreamer, and one x86_64 file of Crashlytics 17.3.0. Two more libraries were ready from the start, but each needs another one of its package that was not.
+
+With the compatibility mode on, the 97 x86_64 libraries load as they were. For arm64 we cannot say: the emulator translates that code, and the mode did not work there.
 
 The reason is in the layout. A library has memory that is only read, and memory that is written. Android gives rights to whole pages, so the two cannot share one.
 
@@ -50,9 +57,9 @@ We took 232 arm64 and x86_64 libraries from 68 packages on Maven Central and Goo
 
 ## When you have tried all that
 
-[SoFold](https://codence-d.itch.io/sofold) is our paid tool, $19 once. It moves the whole library by a few KB until the border falls on a page, and updates its lists of addresses. The instructions are not changed. It fixed 220 of the 221 above. The other one is already broken, and current Android does not load it. The checker tells you, before you pay, if SoFold can fix yours.
+[SoFold](https://codence-d.itch.io/sofold) is our paid tool, $19 once. It moves the whole library by a few KB until the border falls on a page, and updates its lists of addresses. The instructions are not changed. It fixed 219 of the 221 above. The other 2 are AMap 6.5.0: one file is broken and the other is packed. The checker tells you, before you pay, if SoFold can fix yours.
 
-What it cannot do: fix code that assumes pages of 4 KB, or open packed and protected libraries. We have not tested it on a real phone, in a whole app or in Play Console. Change a library only if its license lets you.
+What it cannot do: fix code that assumes pages of 4 KB, or open packed and protected libraries. We tested it in two whole apps, in Google's emulator: [one with SQLCipher](sqlcipher.md) and [a Unity game](unity.md). We have not tested it on a real phone or in Play Console. Change a library only if its license lets you.
 
 ---
 

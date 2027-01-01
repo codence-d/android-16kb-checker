@@ -19,6 +19,8 @@ It also warns when a library changes memory pages and never asks the phone how b
 
 **Changing only the header does not help.** Some scripts write 16 KB in `p_align` and nothing else. We did that to 132 old arm64 libraries: with the Android 17 loader on an emulated 16 KB machine, 9 loaded before and the same 9 after. [How we tested it](https://codence-d.github.io/android-16kb-checker/no-source-code.html).
 
+Android 16 and later can still start an app with old libraries on a phone with 16 KB pages. It uses a [compatibility mode](https://developer.android.com/about/versions/16/behavior-changes-all), and the user sees a warning: “This app isn't 16 KB compatible”. The rule for updates on Google Play is a separate thing.
+
 It reads the file. It does not run your app, so a library that passes can still have code that assumes 4 KB. Test on a 16 KB device or emulator.
 
 **[No source code? What works, and what does not](https://codence-d.github.io/android-16kb-checker/no-source-code.html)**: free fixes first, then the results with [232 real libraries](docs/results.csv).
