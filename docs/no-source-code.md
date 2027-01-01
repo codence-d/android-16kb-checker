@@ -56,4 +56,4 @@ What it cannot do: fix code that assumes pages of 4 KB, or open packed and prote
 
 ---
 
-Made by MetaBuff with Claude, an AI model by Anthropic: it wrote the code, the tests and the texts, following the owner's instructions and decisions. Not made by Google. [Questions and problems](https://github.com/codence-d/android-16kb-checker/issues).
+Made and maintained by MetaBuff ([how](https://github.com/codence-d/android-16kb-checker#made-and-maintained-by-metabuff)). Not made by Google. [Questions and problems](https://github.com/codence-d/android-16kb-checker/issues).

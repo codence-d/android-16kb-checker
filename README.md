@@ -21,4 +21,8 @@ It reads the file. It does not run your app, so a library that passes can still 
 
 The picture shows our paid tool, [SoFold](https://codence-d.itch.io/sofold), which has the same list and also fixes the libraries. The checker tells you, before you pay, if SoFold can fix yours.
 
-The checker is `docs/index.html`, one file without dependencies, under the MIT license. Made by MetaBuff with Claude, an AI model by Anthropic. Not made by Google.
+The checker is `docs/index.html`, one file without dependencies, under the MIT license.
+
+## Made and maintained by MetaBuff
+
+MetaBuff develops, tests and maintains this checker, and answers for what this page says. The code, the tests and the texts were written with AI tools. The checker itself uses no AI: it reads the file and compares numbers, in your browser. Not made by Google.
