@@ -2,6 +2,8 @@
 
 **Which native libraries in your Android app do not work with 16 KB memory pages, and why?** Free, one page, nothing to install, nothing uploaded.
 
+Google says that from 1 February 2027 you cannot release app updates without 16 KB support, if the app targets Android 15 or higher ([Google's guide](https://developer.android.com/guide/practices/page-sizes)). Your own code is a rebuild away. The closed `.so` files inside old SDKs are not.
+
 **[Open the checker](https://codence-d.github.io/android-16kb-checker/)** and choose an APK, AAB, AAR or `.so`.
 
 ![The checker's list for an app with old libraries](docs/img/check.png)
@@ -14,6 +16,8 @@ It looks at:
 - in an APK, uncompressed libraries that do not start on a 16 KB boundary.
 
 It also warns when a library changes memory pages and never asks the phone how big they are.
+
+**Changing only the header does not help.** Some scripts write 16 KB in `p_align` and nothing else. We did that to 132 old arm64 libraries: with the Android 17 loader on an emulated 16 KB machine, 9 loaded before and the same 9 after. [How we tested it](https://codence-d.github.io/android-16kb-checker/no-source-code.html).
 
 It reads the file. It does not run your app, so a library that passes can still have code that assumes 4 KB. Test on a 16 KB device or emulator.
 
