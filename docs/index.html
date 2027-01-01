@@ -251,6 +251,8 @@ function row(lib) {
   add('span', lib.ok ? 'Ready' : lib.fixable ? 'Fails · can be fixed' : 'Fails · cannot be fixed', 'state ' + (lib.ok ? 'ok' : 'stop'));
   if (!lib.ok) add('p', lib.fixable ? why(lib) : lib.refusal);
   if (lib.pages) add('p', 'It changes memory pages by itself and never asks the phone how big they are. Test it with care.', 'stop');
+  const free = !lib.ok && [[/^lib(unity|il2cpp|_burst_generated)\.so$/, 'update Unity and build again.', 'unity.html'], [/^libopus_egpv\.so$/, 'update Photon Voice to 2.64 or later.', 'unity.html'], [/^libsqlcipher\.so$/, 'move to sqlcipher-android.', 'sqlcipher.html']].find(f => f[0].test(lib.name));
+  if (free) { add('p', 'Free fix, try it first: ' + free[1]); const a = document.createElement('a'); a.href = free[2]; a.textContent = 'See how'; li.lastElementChild.append(' ', a); }
   $('list').append(li);
 }
 async function choose(files) {
