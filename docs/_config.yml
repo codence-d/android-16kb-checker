@@ -4,6 +4,10 @@ theme: jekyll-theme-primer
 plugins:
   - jekyll-sitemap
 defaults:
+  - scope: { path: "sqlcipher.md" }
+    values:
+      title: "libsqlcipher.so and 16 KB pages: what to do, and a test you can repeat"
+      description: Why updating android-database-sqlcipher does not help, the two ways out, and one old library measured before and after.
   - scope: { path: "no-source-code.md" }
     values:
       title: "Your .so is not ready for 16 KB pages and you have no source code: what works"

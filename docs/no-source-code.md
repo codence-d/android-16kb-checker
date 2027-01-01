@@ -6,7 +6,7 @@ Google says that from 1 February 2027 you will not be able to release app update
 
 ## Try these first. They are free
 
-1. **Update the library.** Many makers published a 16 KB version in 2025. Look in the release notes, and check the new version before you build: the newest one is not always ready.
+1. **Update the library.** Many makers published a 16 KB version in 2025. Look in the release notes, and check the new version before you build: the newest one is not always ready. The fixed version can also have another name: [SQLCipher](sqlcipher.md) does.
 2. **Find out who brings it.** Often the library comes from another dependency. `./gradlew app:dependencies` shows the tree. Updating that one may be enough.
 3. **Remove it,** if your app no longer needs it.
 4. **Is it open source?** Compile it yourself with NDK r28 or newer, which uses 16 KB by default. With an older NDK, add `-Wl,-z,max-page-size=16384`.
@@ -46,7 +46,7 @@ We took 232 arm64 and x86_64 libraries from 68 packages on Maven Central and Goo
 | · of them, read-only and written memory share a 16 KB page | 127 |
 | · of them, right alignment, but RELRO fails | 46 |
 
-[The whole list](results.csv), with the package, the version and the reason. You can repeat it with the checker. Measured on 1 January 2027.
+[The whole list](results.csv), with the package, the version and the reason. You can repeat it with the checker, or follow [one library, before and after](sqlcipher.md). Measured on 1 January 2027.
 
 ## When you have tried all that
 
