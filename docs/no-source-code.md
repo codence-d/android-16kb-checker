@@ -28,7 +28,7 @@ Several free scripts write 16 KB in the header of the library (`p_align`) and ch
 | Fixed with [SoFold](https://codence-d.itch.io/sofold) | 130 | 97 |
 | As they were, with 4 KB pages | 130 | 97 |
 
-This is Google's own emulator, except for the header test with arm64: that one ran on an emulated ARM64 computer of ours, with the loader of Android 17. The other 5 libraries do not load with 4 KB pages either: AMap 6.5.0 (both files), one part of Microsoft's Speech SDK that needs GStreamer, and one x86_64 file of Crashlytics 17.3.0. Two more libraries were ready from the start, but each needs another one of its package that was not.
+This is Google's own emulator, except for the header test with arm64: that one ran on an emulated ARM64 computer of ours, with the loader of Android 17. The other 5 libraries do not load with 4 KB pages either: AMap 6.5.0 (both files), one part of Microsoft's Speech SDK (both files), which needs a GStreamer library that each app builds for itself, and one x86_64 file of Crashlytics 17.3.0. Two more libraries were ready from the start, but each needs another one of its package that was not.
 
 With the compatibility mode on, the 97 x86_64 libraries load as they were. For arm64 we cannot say: the emulator translates that code, and the mode did not work there.
 
