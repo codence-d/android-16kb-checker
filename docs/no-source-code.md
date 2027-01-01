@@ -4,6 +4,23 @@ Google says that from 1 February 2027 you will not be able to release app update
 
 **First, find out which library it is.** The [free checker](./) reads your APK, AAB, AAR or `.so` in your browser and gives the reason for each. Nothing is uploaded.
 
+## What changes on 1 February 2027, and for whom
+
+This is what Google's own pages said on 1 January 2027:
+
+| Your app | 16 KB support |
+|---|---|
+| An update of an app that targets Android 15 (API 35) or higher | From 1 February 2027, no update without it, on 64-bit devices ([guide](https://developer.android.com/guide/practices/page-sizes)) |
+| A new app | Take it as required already: it was in [Google's announcement](https://android-developers.googleblog.com/2025/05/prepare-play-apps-for-devices-with-16kb-page-size.html) of 2025, and the [help page](https://support.google.com/googleplay/android-developer/answer/17492799?hl=en) asks it of new bundles |
+| Android TV | Required since 1 August 2026 ([help page](https://support.google.com/googleplay/android-developer/answer/17492799?hl=en)) |
+| Wear OS | Required since 15 September 2026 (same page) |
+| Only Java or Kotlin, with no `.so` from any dependency | Compatible by default (same page) |
+
+- **The guide speaks of updates.** It does not say that Google will remove an app that is already published.
+- **Aiming at an older Android is not a way out for a phone app.** Since 31 August 2026, its updates have to target Android 16 ([target API rules](https://support.google.com/googleplay/android-developer/answer/11926878?hl=en)).
+- **Older articles give other dates,** 1 November 2025 and 31 May 2026. The guide, updated on 9 December 2026, gives the one above.
+- We found no exception for other cases on these pages. For your app, the App bundle explorer in Play Console has the last word.
+
 ## Do you have to do anything?
 
 Android 16 and later can still start an app with old libraries on a phone with 16 KB pages. It uses a [compatibility mode](https://developer.android.com/about/versions/16/behavior-changes-all), and the user sees a warning: “This app isn't 16 KB compatible”. So your app may not crash. The rule for updates on Google Play is a separate thing. If you publish outside Google Play, and the warning is fine for you, you can wait.
