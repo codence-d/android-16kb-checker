@@ -1,0 +1,40 @@
+from,library,checker,loads with 16 KB pages,loads after SoFold,sha256
+Daggerfall Unity for Android 1.1.1.3 (Unity 2022.3.30f1),libil2cpp.so,pages + relro,no,yes,9b68eab846ba5a4d916acad8976225a57827858da833bbb12247cd1a3e308807
+Daggerfall Unity for Android 1.1.1.3 (Unity 2022.3.30f1),libmain.so,pages + shared,no,yes,cdd52231af54afe988ec9159edd17b24c0a9161ffadb678beb0b0b8971156a56
+Daggerfall Unity for Android 1.1.1.3 (Unity 2022.3.30f1),libunity.so,pages + shared + relro,no,yes,a3d080ad532a753111b228ebccee4cd32ac9a0fc5f0ce34d35db08d6c5a4d1b3
+Daggerfall Unity for Android 1.1.1.3 (Unity 2022.3.30f1),lib_burst_generated.so,pages + shared,no,yes,3da5110d0c6cd0e30175b002afce8ada5daa054b61c6a88b33c512bb026a753f
+Daggerfall Unity for Android 1.1.1.9 (Unity 2022.3.62f3),libil2cpp.so,ready,yes,not needed,4be2de900b87d4fbb5b92a0262ede03901d3c3ebe5d1bcc0d5c11159d3e17bd5
+Daggerfall Unity for Android 1.1.1.9 (Unity 2022.3.62f3),libmain.so,ready,yes,not needed,e6ee684092c38dd1f604c572506ada33238dd94fb0ac0220b06d4d82ead2cf31
+Daggerfall Unity for Android 1.1.1.9 (Unity 2022.3.62f3),libunity.so,ready,yes,not needed,470565bf4118be5d6c93da547d7492b73e29de4f319e61ae1db1c385e3c7a548
+Daggerfall Unity for Android 1.1.1.9 (Unity 2022.3.62f3),lib_burst_generated.so,ready,yes,not needed,f6546eef6c515b3f829acc85f7dc561b639b5f67f60dc78f1cea20a8d538ea74
+Open Brush 2.35.0 handheld (Unity 6000.6.0f1),libarcore_sdk_c.so,ready,yes,not needed,60a65c14c7ba3db42a8395e0f0dc25c5695b4b7848da19f7d521688c853844aa
+Open Brush 2.35.0 handheld (Unity 6000.6.0f1),libarcore_sdk_jni.so,ready,yes,not needed,3e20f02d82a54e0de0ec87d017a99bd86ce08621cf540058a79f3ea9167bb2b6
+Open Brush 2.35.0 handheld (Unity 6000.6.0f1),libarpresto_api.so,ready,yes,not needed,a02e39f4aaf4db585eb94add64be20577fea6167a8ef070561c5fb57d2cc4ba4
+Open Brush 2.35.0 handheld (Unity 6000.6.0f1),libaudioplugin_phonon.so,ready,yes,not needed,0743d42f2f668e9143990dfe84668a033f9e981b034234bd67bd0c1818740b33
+Open Brush 2.35.0 handheld (Unity 6000.6.0f1),libc++_shared.so,ready,yes,not needed,4397241b4bd20a8e579bfb41d21107857e12985f6a01ca0c2a5f83380d1270b4
+Open Brush 2.35.0 handheld (Unity 6000.6.0f1),libdraco_unity.so,ready,yes,not needed,75db5b5e877d9a61acb03ecff4eaa1b26c139234dfc666ab60d17716fed30c99
+Open Brush 2.35.0 handheld (Unity 6000.6.0f1),libgame.so,ready,yes,not needed,b1a96f64c7641494afc72d69c8ce19c0114a204c72a0277a3e4a1bf0a0e734b6
+Open Brush 2.35.0 handheld (Unity 6000.6.0f1),libil2cpp.so,ready,yes,not needed,52ef60d02099b7f14a0afa7061ff6b573214afde440e369d3a26cbe47c876e32
+Open Brush 2.35.0 handheld (Unity 6000.6.0f1),libImmStrokeReader.so,ready,yes,not needed,9df865ca2bde4d82c850c5b7f90d025554d093c9b46306debf8921ebf342ab50
+Open Brush 2.35.0 handheld (Unity 6000.6.0f1),libktx_unity.so,ready,yes,not needed,97c4d4d562f0aeeb2f95780ec9d88e1939756fbf834273e4cda98d5148a50a65
+Open Brush 2.35.0 handheld (Unity 6000.6.0f1),libmain.so,ready,yes,not needed,336cc7e3de4d17607bd478c314be9eaa86dc5dd5a044c44c186bcca51faac2c3
+Open Brush 2.35.0 handheld (Unity 6000.6.0f1),libnanosockets.so,ready,yes,not needed,b6fbb8eadbc80b285996c3f40db02746b76c98786597a03c6d68c24ca13e6754
+Open Brush 2.35.0 handheld (Unity 6000.6.0f1),libopus_egpv.so,relro,no,yes,3bfc12e6ef777980df718e337f7b9a2680bc574559e17c01e21772b35fe81bba
+Open Brush 2.35.0 handheld (Unity 6000.6.0f1),libphonon.so,ready,yes,not needed,6eb32af137eefc1591a2fd178fb1ca3c7c38d275006d9e52b19a041d5561ff83
+Open Brush 2.35.0 handheld (Unity 6000.6.0f1),libsteam_api.so,ready,yes,not needed,345f62386d8bd342461195cf4f40214a2f2e0b73aa60a45bf5b683a78fe8c700
+Open Brush 2.35.0 handheld (Unity 6000.6.0f1),libTinyExr.so,ready,yes,not needed,5bb793ae93e7abc7e17daefe8e8816817b727c8bda8b84a2dcb1805084bb5ce4
+Open Brush 2.35.0 handheld (Unity 6000.6.0f1),libunity.so,ready,yes,not needed,bd3ac7a508ee26ae203748e33d7dc03fb15c95b919b0c4ef1ea48ea6285059b6
+Open Brush 2.35.0 handheld (Unity 6000.6.0f1),libUnityARCore.so,ready,yes,not needed,0549b9de21c12f00c917d974f97a984e721d4cce7cd18d73340c2fc9810bb90e
+Open Brush 2.35.0 handheld (Unity 6000.6.0f1),libUnityARFoundationAndroidXR.so,ready,yes,not needed,f282032651b2c22f52ecce77fe606b45a991a701793c0a9ab1c3f942bf9922f2
+Open Brush 2.35.0 handheld (Unity 6000.6.0f1),libwebp.so,ready,yes,not needed,af42260125c9d4ea39aa1426acc121f27816a5b9da5218950d90bd22e29b6af8
+Open Brush 2.35.0 handheld (Unity 6000.6.0f1),libwebpdecoder.so,ready,yes,not needed,0e3f603ddc0cd33f9c5cec1349acbd58392773b8d0bfd7acbe1c77ebdb9ed433
+Open Brush 2.35.0 handheld (Unity 6000.6.0f1),libwebpdemux.so,ready,yes,not needed,90e66c548f9cfd2f74f6c40671b2f8b6f1e0b08bf80365a3cf71d52ac135c70b
+Open Brush 2.35.0 handheld (Unity 6000.6.0f1),libwebpmux.so,ready,yes,not needed,92d1edf4908ab2fe88c760a91b454e25eaae4211c1767e3746e0f5b7d343d6af
+Open Brush 2.35.0 handheld (Unity 6000.6.0f1),libwebrtc-audio.so,ready,yes,not needed,043a673de8892560225870e5b665ddc2661da0c133469162658d2541f779989e
+Open Brush 2.35.0 handheld (Unity 6000.6.0f1),lib_burst_generated.so,ready,yes,not needed,f16865d1ab51ea6ade4712542a0b341d4cae1cf20c544ee6fd8c4ac604923889
+Photon Voice 2.18.3,libopus_egpv.so,relro,no,yes,c7eddc4644d15e2d027dfe584086b8be35832ae09e1f098d9a2686f23484d5ae
+Photon Voice 2.19.1 to 2.63,libopus_egpv.so,relro,no,yes,8fc3e02c1fe449dfcaea785922ac4d6d815d0b7dc9f68c52c3b9dbd068615491
+Photon Voice 2.64,libopus_egpv.so,ready,yes,not needed,271c1cd2fe5fb24cd8994a3e3097ca4ecb3e997503476d732c075745f34bf1f1
+Photon Voice 2.65 and Fusion,libnanosockets.so,ready,yes,not needed,b6fbb8eadbc80b285996c3f40db02746b76c98786597a03c6d68c24ca13e6754
+Photon Voice 2.65 and Fusion,libopus_egpv.so,ready,yes,not needed,96cdcb4f318ea5136be1fe4ffb74d702cf6282950c5684e0640d378589719521
+Photon Voice 2.65 and Fusion,libwebrtc-audio.so,ready,yes,not needed,9419d13a3ed34a2b87f31f1b9dc4284c673371212db6c4280a4f077af646245b

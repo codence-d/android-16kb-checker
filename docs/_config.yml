@@ -13,6 +13,10 @@ defaults:
     values:
       title: "libsqlcipher.so and 16 KB pages: what to do, and a test you can repeat"
       description: Why updating android-database-sqlcipher does not help, the two ways out, and one old library measured before and after.
+  - scope: { path: "unity.md" }
+    values:
+      title: "Unity and 16 KB pages: which .so files fail, and what to do with each"
+      description: libunity.so, libil2cpp.so and libopus_egpv.so with 16 KB pages. Which update fixes each one, measured on 39 libraries of real Unity apps.
   - scope: { path: "no-source-code.md" }
     values:
       title: "Your .so is not ready for 16 KB pages and you have no source code: what works"

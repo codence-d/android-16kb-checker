@@ -23,6 +23,8 @@ It reads the file. It does not run your app, so a library that passes can still 
 
 **[No source code? What works, and what does not](https://codence-d.github.io/android-16kb-checker/no-source-code.html)**: free fixes first, then the results with [232 real libraries](docs/results.csv).
 
+**[Made with Unity?](https://codence-d.github.io/android-16kb-checker/unity.html)** Which update fixes `libunity.so`, `libil2cpp.so` and `libopus_egpv.so`, measured on [39 libraries](docs/unity.csv).
+
 The picture shows our paid tool, [SoFold](https://codence-d.itch.io/sofold), which has the same list and also fixes the libraries. The checker tells you, before you pay, if SoFold can fix yours.
 
 The checker is `docs/index.html`, one file without dependencies, under the MIT license.
