@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Will my Android app load with 16 KB pages? Free checker</title>
+<meta name="description" content="Free page that tells you which native libraries in an APK, AAB or AAR do not work with 16 KB memory pages, and why. Nothing is uploaded.">
+<link rel="canonical" href="https://codence-d.github.io/android-16kb-checker/">
+<meta property="og:title" content="Will my Android app load with 16 KB pages? Free checker">
+<meta property="og:description" content="Free page that tells you which native libraries in an APK, AAB or AAR do not work with 16 KB memory pages, and why. Nothing is uploaded.">
+<meta property="og:url" content="https://codence-d.github.io/android-16kb-checker/">
+<meta property="og:image" content="https://codence-d.github.io/android-16kb-checker/img/card.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f5f2,#17181c);--card:light-dark(#fff,#212329);--ink:light-dark(#1d1e22,#eceae4);--dim:light-dark(#5b5d66,#a9abb3);--line:light-dark(#d5d3cc,#3a3d46);--go:light-dark(#1f5fbf,#8ab8ff);--bad:light-dark(#a3261c,#ff9d92);--ok:light-dark(#1c6b3a,#83d6a0)}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -40,7 +47,7 @@ li b{margin-right:.5rem}li .state{font-weight:600}li p{margin:.15rem 0 0;font-si
 <p id="done" role="status"></p>
 <ul id="list"></ul>
 </section>
-<p class="dim">Free, by MetaBuff. <a href="https://codence-d.itch.io/sofold">SoFold</a>, our paid tool, fixes the libraries this page says can be fixed, without their source code.</p>
+<p class="dim">Free, by MetaBuff. <a href="https://codence-d.itch.io/sofold">SoFold</a>, our paid tool, fixes the libraries this page says can be fixed, without their source code. Guides: <a href="no-source-code.html">what to do without the source code</a> and <a href="sqlcipher.html">libsqlcipher.so</a>. Code and results: <a href="https://github.com/codence-d/android-16kb-checker">GitHub</a>. <a href="https://codence-d.github.io/">Our other tools</a>.</p>
 </main>
 <script>/* SoFold, the part that reads: will this Android library load on a phone with 16 KB memory pages, and can it be fixed without its source? No dependencies. */
 const P4 = 0x1000, P16 = 0x4000;

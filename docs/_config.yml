@@ -3,7 +3,12 @@ description: Free page that tells you which native libraries in an APK, AAB or A
 theme: jekyll-theme-primer
 plugins:
   - jekyll-sitemap
+twitter:
+  card: summary_large_image
 defaults:
+  - scope: { path: "" }
+    values:
+      image: /img/card.png
   - scope: { path: "sqlcipher.md" }
     values:
       title: "libsqlcipher.so and 16 KB pages: what to do, and a test you can repeat"
