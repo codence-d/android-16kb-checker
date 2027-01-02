@@ -1,9 +1,9 @@
-# Which Android libraries support 16 KB pages? 147 `.so` files, old and newest version
+# Which Android libraries support 16 KB pages? 254 `.so` files, by name
 
-Your app, Android Studio or Play Console names a `.so` file, and you want to know if a version exists that works with 16 KB memory pages. We took 66 well-known packages and measured the newest stable version of each on 2 January 2027.
+Your app, Android Studio or Play Console names a `.so` file, and you want to know if a version exists that works with 16 KB memory pages. We took 156 well-known packages and measured the newest stable version of each on 2 January 2027.
 
-- **In 53, the newest version is ready.** They are in [the second table](#update-to-a-version-that-is-ready).
-- **In the other 13 it is not,** at least under the same name. They come first, with the way out we found for each.
+- **In 110, the newest version is ready.** They are in [the second table](#update-to-a-version-that-is-ready) and [the third](#also-ready).
+- **In the other 46 it is not,** at least under the same name. They come first, with the way out we found for each.
 
 Press Ctrl+F (Cmd+F on a Mac) and type the name of your file. Not in the list? The [free checker](./) reads your APK, AAB, AAR or `.so` in your browser and gives the reason. Nothing is uploaded.
 
@@ -26,6 +26,33 @@ Press Ctrl+F (Cmd+F on a Mac) and type the name of your file. Not in the list? T
 | `libBugly.so` | `com.tencent.bugly:nativecrashreport` | 3.9.2, July 2021: fails | We found no ready version on Maven Central: `crashreport` 4.1.9.7 fails, and in `bugly-pro` 4.4.8.5 only 2 of 10 files are ready. Ask Tencent |
 | `libxcrash.so`, `libxcrash_dumper.so` | `com.iqiyi.xcrash:xcrash-android-lib` | 3.1.0, January 2022: fails | The code is [public](https://github.com/iqiyi/xCrash): compile it with NDK r28 or newer |
 | `libtangram.so`, `libc++_shared.so` | `com.mapzen.tangram:tangram` | 0.17.1, January 2022: fails | The code is [public](https://github.com/tangrams/tangram-es): compile it with NDK r28 or newer |
+| `libonnxruntime_extensions4j_jni.so`, `libortextensions.so` | `com.microsoft.onnxruntime:onnxruntime-extensions-android` | 0.13.0, October 2024: fails | The repair is [in the source code](https://github.com/microsoft/onnxruntime-extensions/pull/1007) since February 2026, but there is no published version with it. [People have asked for one](https://github.com/microsoft/onnxruntime-extensions/issues/1093). Compile it from the main branch. The main package, `onnxruntime-android`, is ready in 1.32.0 |
+| `libxeno_native.so` | `com.google.mlkit:pose-detection`, and `pose-detection-accurate` | 17.0.0, the last stable one: fails | 18.0.0-beta5 is ready. It is a beta, and the one that [Google's guide](https://developers.google.com/ml-kit/vision/pose-detection/android) uses |
+| `libtask_audio_jni.so`, `libtask_text_jni.so`, `libtask_vision_jni.so`, `libtask_vision_jni_gms.so` | `org.tensorflow:tensorflow-lite-task-vision`, `-task-text`, `-task-audio` and `-task-vision-play-services` | 0.4.4, July 2023: fail | [MediaPipe Tasks](https://ai.google.dev/edge/mediapipe/solutions/tasks), also by Google: `com.google.mediapipe:tasks-vision`, `tasks-text` and `tasks-audio` 1.5.0 are ready. The code changes |
+| `libtensorflowlite_flex_jni.so` | `org.tensorflow:tensorflow-lite-select-tf-ops` | 2.16.1, April 2024: fails | We found no newer version on Maven Central. [Google explains how to compile it](https://ai.google.dev/edge/litert/conversion/tensorflow/ops_select) |
+| `libpytorch_vision_jni.so` | `org.pytorch:pytorch_android_torchvision` | 2.1.0, October 2023: fails | ExecuTorch, as for `libpytorch_jni_lite.so` above |
+| `libarsceneview_jni.so`, `libconverter_jni.so`, `libsceneform_animation.so` | `com.google.ar.sceneform:core`, `animation` and `assets` | 1.17.1, July 2020: fail | Google closed the project. [SceneView](https://github.com/sceneview/sceneview), made by its users, is active: 4.89.0 has no `.so` of its own, and the ones of Filament 1.77.3 and ARCore 1.57.0 that it brings in are ready. The code changes |
+| `libc++_shared.so`, `libopencv_java4.so` | `com.quickbirdstudios:opencv-contrib` | 4.5.3, August 2021: fails | `org.opencv:opencv` is ready. Check first that it has the extra modules that you use. If not, compile OpenCV with them |
+| `libwcdb.so` | `com.tencent.wcdb:wcdb-android` | 1.1-19, April 2021: fails | `com.tencent.wcdb:main` 2.1.15, from the [same project](https://github.com/Tencent/wcdb), is ready. The code changes |
+| `libduktape.so`, `libquickjs.so` | `com.squareup.duktape:duktape-android`, `app.cash.quickjs:quickjs-android` | 1.4.0, June 2021, and 0.9.2, August 2021: fail | Both projects are now [Zipline](https://github.com/cashapp/zipline): 1.28.0 is ready, but it works in another way. Only to run JavaScript, `io.github.dokar3:quickjs-kt-android` 1.1.5 is ready too |
+| `libjpgt.so`, `liblept.so`, `libpngt.so`, `libtess.so` | `com.rmtheis:tess-two` | 9.1.0, February 2021: fails | No longer maintained. [Tesseract4Android](https://github.com/adaptech-cz/Tesseract4Android) 4.9.0, on JitPack, is ready |
+| `libiconv.so`, `libzbarjni.so` | `me.dm7.barcodescanner:zbar` | 1.9.8, August 2017: fails | No longer maintained. `io.github.zxing-cpp:android` 3.2.3 and ML Kit `barcode-scanning` 17.3.0 are ready |
+| `libsodiumjni.so` | `com.github.joshjdevl.libsodiumjni:libsodium-jni-aar` | 2.0.2, April 2019: fails | `com.goterl:lazysodium-android` 5.2.0 is ready |
+| `libargon2.so` | `org.signal:argon2` | 13.1, January 2020: fails | The project is closed. `com.lambdapioneer.argon2kt:argon2kt` 1.6.0 is ready |
+| `libcurve25519.so`, `libsignal_jni.so` | `org.whispersystems:curve25519-android`, `org.whispersystems:signal-client-android` | 0.5.0, May 2018, and 0.14.0, March 2022: fail | `org.signal:libsignal-android` 0.86.5 is ready. Read its license first: it is AGPL-3.0 |
+| `libcrashlytics.so` | `com.crashlytics.sdk.android:crashlytics-ndk` | 2.1.1, September 2019: arm64 is ready, x86_64 fails | `com.google.firebase:firebase-crashlytics-ndk` 21.1.1 is ready |
+| `libcrypto.so`, `libevent-2.1.so`, `libevent_core-2.1.so`, `libevent_extra-2.1.so`, `libflipper.so`, `libssl.so` | `com.facebook.flipper:flipper` | 0.273.0, November 2024: fails | The project is closed. It is a tool to debug: take it out, or at least out of the version that you publish |
+| `libyuv-decoder.so` | `jp.co.cyberagent.android:gpuimage` | 2.1.0, February 2021: fails | [Asked for](https://github.com/wasabeef/android-gpuimage/issues/557) in June 2025, still open. The code is public: compile it with NDK r28 or newer |
+| `libio-canary.so`, `libtrace-canary.so` | `com.tencent.matrix:matrix-trace-canary`, `matrix-io-canary` | 2.1.0, March 2023: fail | [Asked for](https://github.com/Tencent/matrix/issues/900) in May 2025, still open. The code is public: compile it with NDK r28 or newer |
+| `liblamejni.so`, `libopusjni.so`, `libvorbisjni.so` | `com.github.axet:opus`, `lame` and `vorbis` | 1.0.6, 1.0.9 and 1.0.6, February 2022: fail | The code is public ([opus](https://gitlab.com/axet/android-opus), [lame](https://gitlab.com/axet/android-lame), [vorbis](https://gitlab.com/axet/android-vorbis)): compile it with NDK r28 or newer |
+| `libc++_shared.so`, `libconcealjni.so`, `libfb.so`, `libspectrum.so`, `libspectrumcpp.so`, `libspectrumfbjni.so` | `com.facebook.spectrum:spectrum-core`, `com.facebook.conceal:conceal` | 1.3.0, January 2022, fails; 2.0.2, November 2017: 1 of 4 files is ready | Both projects are closed. The code is public ([Spectrum](https://github.com/facebookincubator/spectrum), [Conceal](https://github.com/facebookarchive/conceal)) |
+| `libsnappydb-native.so` | `com.snappydb:snappydb-lib` | 0.5.2, June 2015: fails | The project is [closed](https://github.com/nhachicha/SnappyDB). Move the data to another database |
+| `libcardioDecider.so`, `libcardioRecognizer.so`, `libcardioRecognizer_tegra2.so`, `libopencv_core.so`, `libopencv_imgproc.so` | `io.card:android-sdk` | 5.5.1, March 2017: fails | The project is [closed](https://github.com/card-io/card.io-Android-SDK), and we know of no ready version |
+
+Two more have disappeared, so we could not measure them:
+
+- **FFmpegKit** (`com.arthenica:ffmpeg-kit-…` and `mobile-ffmpeg-…`; files such as `libavcodec.so`, `libavdevice.so`, `libavfilter.so`, `libavformat.so`, `libavutil.so`, `libc++_shared.so`, `libffmpegkit.so`, `libffmpegkit_abidetect.so`, `libswresample.so`, `libswscale.so`). Its packages are no longer on Maven Central. Its author goes on with [FFmpegKitNext](https://github.com/arthenica/ffmpeg-kit-next), only as source code. Other people publish copies, and two are ready: `com.antonkarpenko:ffmpeg-kit-full` 3.0.1 and `com.moizhassan.ffmpeg:ffmpeg-kit-16kb` 6.1.1.
+- **Google's WebRTC** (`org.webrtc:google-webrtc`; `libjingle_peerconnection_so.so`). It is not on Maven Central or in Google's repository. Two copies by other people are ready: `io.getstream:stream-webrtc-android` 1.3.10 and `io.github.webrtc-sdk:android` 150.7871.10.
 
 ## Update to a version that is ready
 
@@ -87,17 +114,81 @@ In all of these, every arm64 and x86_64 file of the newest version is ready. An 
 | `libc++_shared.so`, `libvlc.so`, `libvlcjni.so` | `org.videolan.android:libvlc-all` | 3.3.0: fails | **3.7.8** |
 | `libpl_droidsonroids_gif.so` | `pl.droidsonroids.gif:android-gif-drawable` | 1.2.20: fails | **1.2.34** |
 
+## Also ready
+
+Of these 57 we measured only the newest version, so we cannot say since when they are ready.
+
+| File | Package | Newest, ready |
+|---|---|---|
+| `libpv_porcupine.so` | `ai.picovoice:porcupine-android` | **5.0.0** |
+| `libimage_processing_util_jni.so`, `libsurface_util_jni.so` | `androidx.camera:camera-core` | **1.7.0** |
+| `libdatastore_shared_counter.so` | `androidx.datastore:datastore-core-android` | **1.3.0** |
+| `libgraphics-core.so` | `androidx.graphics:graphics-core` | **1.0.4** |
+| `libsqliteJni.so` | `androidx.sqlite:sqlite-bundled-android` | **2.7.1** |
+| `libtracing_perfetto.so` | `androidx.tracing:tracing-perfetto-binary` | **1.0.1** |
+| `libquickjs.so` | `app.cash.zipline:zipline-android` | **1.28.0** The files are in `app.cash.zipline:zipline-android-ndk:1.28.0`. |
+| `libsigner.so` | `com.adjust.signature:adjust-android-signature` | **5.8.0** |
+| `libplayercore.so` | `com.amazonaws:ivs-player` | **1.59.0** |
+| `libavcodec.so`, `libavdevice.so`, `libavfilter.so`, `libavformat.so`, `libavutil.so`, `libc++_shared.so`, `libffmpegkit.so`, `libffmpegkit_abidetect.so`, `libswresample.so`, `libswscale.so` | `com.antonkarpenko:ffmpeg-kit-full` | **3.0.1** |
+| `libgdx-bullet.so` | `com.badlogicgames.gdx:gdx-bullet-platform` | **1.14.2** |
+| `libshadowhook.so`, `libshadowhook_nothing.so` | `com.bytedance.android:shadowhook` | **2.0.1** |
+| `libbytehook.so` | `com.bytedance:bytehook` | **1.1.2** |
+| `libjingle_peerconnection_so.so` | `com.dafruits:webrtc` | **123.0.0** |
+| `libj2v8.so` | `com.eclipsesource.j2v8:j2v8` | **6.3.4** |
+| `libc++_shared.so`, `libfbjni.so`, `libhermestooling.so`, `libjsi.so`, `libreactnative.so` | `com.facebook.react:react-android` | **0.89.1** |
+| `libyoga.so` | `com.facebook.yoga:yoga` | **3.2.1** |
+| `libavcodec.so`, `libavformat.so`, `libavutil.so`, `libcrypto.so`, `libffmpeg_mediametadataretriever_jni.so`, `libssl.so`, `libswscale.so` | `com.github.wseemann:FFmpegMediaMetadataRetriever-native` | **1.0.23** |
+| `libglide-webp.so` | `com.github.zjupure:webpdecoder` | **2.8.5.0.10** |
+| `libfilament-jni.so` | `com.google.android.filament:filament-android` | **1.82.0** |
+| `libgltfio-jni.so` | `com.google.android.filament:gltfio-android` | **1.82.0** |
+| `libmediapipe_tasks_audio_jni.so` | `com.google.mediapipe:tasks-audio` | **1.5.0** |
+| `libllm_inference_engine_jni.so` | `com.google.mediapipe:tasks-genai` | **0.10.35** |
+| `libmediapipe_tasks_textgenai_jni.so` | `com.google.mediapipe:tasks-text` | **1.5.0** |
+| `liblitertlm_jni.so`, `libmediapipe_tasks_jni.so` | `com.google.mediapipe:tasks-vision` | **1.5.0** The files are in `com.google.ai.edge.litertlm:litertlm-android:0.18.0` and `com.google.mediapipe:tasks-core:1.5.0`. |
+| `libdigitalink.so` | `com.google.mlkit:digital-ink-recognition` | **19.0.0** |
+| `libtextclassifier3_jni_tclib.so` | `com.google.mlkit:entity-extraction` | **16.0.0-beta6** |
+| `libxeno_native.so` | `com.google.mlkit:face-mesh-detection` | **16.0.0-beta3** The files are in `com.google.mlkit:mediapipe-internal:17.0.0-beta10`. |
+| `libmlkitcommonpipeline.so` | `com.google.mlkit:image-labeling` | **17.0.9** The files are in `com.google.mlkit:vision-internal-vkp:18.2.3`. |
+| `liblanguage_id_l2c_jni.so` | `com.google.mlkit:language-id` | **17.0.6** |
+| `libmlkitcommonpipeline.so` | `com.google.mlkit:object-detection` | **17.0.2** The files are in `com.google.mlkit:vision-internal-vkp:18.2.3`. |
+| `libxeno_native.so` | `com.google.mlkit:segmentation-selfie` | **16.0.0-beta6** The files are in `com.google.mlkit:mediapipe-internal:17.0.0-beta10`. |
+| `libpredictor_jni.so` | `com.google.mlkit:smart-reply` | **17.0.4** |
+| `libmlkit_google_ocr_pipeline.so` | `com.google.mlkit:text-recognition` | **16.0.1** The files are in `com.google.mlkit:text-recognition-bundled-common:17.0.0`. |
+| `libtranslate_jni.so` | `com.google.mlkit:translate` | **17.0.3** |
+| `libjingle_peerconnection_so.so` | `com.infobip:google-webrtc` | **1.0.48228** |
+| `libargon2jni.so`, `libargon2native.so` | `com.lambdapioneer.argon2kt:argon2kt` | **1.6.0** |
+| `liblitr-jni.so` | `com.linkedin.android.litr:litr` | **1.5.9** |
+| `libonnxruntime.so`, `libonnxruntime4j_jni.so` | `com.microsoft.onnxruntime:onnxruntime-android` | **1.32.0** |
+| `libavcodec.so`, `libavdevice.so`, `libavfilter.so`, `libavformat.so`, `libavutil.so`, `libc++_shared.so`, `libffmpegkit.so`, `libffmpegkit_abidetect.so`, `libswresample.so`, `libswscale.so` | `com.moizhassan.ffmpeg:ffmpeg-kit-16kb` | **6.1.1** |
+| `libopentok.so` | `com.opentok.android:opentok-android-sdk` | **2.36.1** |
+| `libtoolChecker.so` | `com.scottyab:rootbeer-lib` | **0.1.2** |
+| `libffavc.so`, `libpag.so` | `com.tencent.tav:libpag` | **4.5.102** |
+| `libc++_shared.so`, `libWCDB.so` | `com.tencent.wcdb:main` | **2.1.15** |
+| `libopentok.so` | `com.vonage:client-sdk-video` | **2.36.0** |
+| `libwg-go.so`, `libwg-quick.so`, `libwg.so` | `com.wireguard.android:tunnel` | **1.0.20260102** |
+| `libjpeg.so`, `libleptonica.so`, `libpngx.so`, `libtesseract.so` | `cz.adaptech.tesseract4android:tesseract4android` | **4.9.0** |
+| `libtor.so` | `info.guardianproject:tor-android` | **0.4.9.18.1** |
+| `libjingle_peerconnection_so.so` | `io.getstream:stream-webrtc-android` | **1.3.10** |
+| `libass.so`, `libavcodec.so`, `libavformat.so`, `libavutil.so`, `libmedia3ext.so`, `libswresample.so`, `libswscale.so` | `io.github.anilbeesetti:nextlib-media3ext` | **1.12.0-rc02-0.21.0** |
+| `libquickjs.so` | `io.github.dokar3:quickjs-kt-android` | **1.1.5** |
+| `libjingle_peerconnection_so.so` | `io.github.webrtc-sdk:android` | **150.7871.10** |
+| `libzxingcpp_android.so` | `io.github.zxing-cpp:android` | **3.2.3** |
+| `libavif_android.so` | `org.aomedia.avif.android:avif` | **1.3.0.841110fd** |
+| `libc++_shared.so`, `libgodot_android.so` | `org.godotengine:godot` | **4.8.0.stable** |
+| `libffmpegJNI.so` | `org.jellyfin.media3:media3-ffmpeg-decoder` | **1.9.0+1** |
+| `libamazon_chime_media_client.so`, `libc++_shared.so` | `software.aws.chimesdk:amazon-chime-sdk-media` | **0.25.4** |
+
 `libc++_shared.so` is in many packages, and your app keeps only one copy. If that file fails, find who brings it in with `./gradlew app:dependencies`.
 
 ## How we measured
 
-With the same rules as the [checker](./): the alignment, memory that is read and memory that is written in the same page, and the end of the part that Android locks (RELRO). [Why the alignment alone is not enough](no-source-code.md). We read the files; we did not run these newest versions in an app.
+With the same rules as the [checker](./): the alignment, memory that is read and memory that is written in the same page, and the end of the part that Android locks (RELRO). [Why the alignment alone is not enough](no-source-code.md). When a package brings its files from another one, we measured the version that it asks for. We read the files; we did not run these newest versions in an app.
 
 The lists, file by file: [newest versions](newest.csv), 2 January 2027, and [old versions](results.csv), 1 January 2027. Something is wrong or out of date? [Tell us](https://github.com/codence-d/android-16kb-checker/issues).
 
 ## No version, no replacement, no source code
 
-[SoFold](https://codence-d.itch.io/sofold) is our paid tool, $19 once. It moves the library until it fits in 16 KB pages, without its source code. Try the free ways above first. Then open your file in the [checker](./): it says, before you pay, if SoFold can fix it. We have not tested it on a real phone or in Play Console. [What it can and cannot do, with the results](no-source-code.md). Change a library only if its license lets you.
+[SoFold](https://codence-d.itch.io/sofold) is our paid tool, $19 once. It moves the library until it fits in 16 KB pages, without its source code. Try the free ways above first. Then open your file in the [checker](./): it says, before you pay, if SoFold can fix it. We ran it on the 99 failing files of the rows from `libonnxruntime_extensions4j_jni.so` to `libcardioDecider.so`: all 99 pass the same check afterwards. We did not load those in an app. We have not tested it on a real phone or in Play Console. [What it can and cannot do, with the results](no-source-code.md). Change a library only if its license lets you.
 
 ---
 

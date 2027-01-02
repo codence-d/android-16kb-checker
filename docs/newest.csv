@@ -1,6 +1,24 @@
 Maven package,library,processor,problems
+ai.picovoice:porcupine-android:5.0.0,libpv_porcupine.so,arm64-v8a,ready
+ai.picovoice:porcupine-android:5.0.0,libpv_porcupine.so,x86_64,ready
+androidx.camera:camera-core:1.7.0,libimage_processing_util_jni.so,arm64-v8a,ready
+androidx.camera:camera-core:1.7.0,libimage_processing_util_jni.so,x86_64,ready
+androidx.camera:camera-core:1.7.0,libsurface_util_jni.so,arm64-v8a,ready
+androidx.camera:camera-core:1.7.0,libsurface_util_jni.so,x86_64,ready
+androidx.datastore:datastore-core-android:1.3.0,libdatastore_shared_counter.so,arm64-v8a,ready
+androidx.datastore:datastore-core-android:1.3.0,libdatastore_shared_counter.so,x86_64,ready
+androidx.graphics:graphics-core:1.0.4,libgraphics-core.so,arm64-v8a,ready
+androidx.graphics:graphics-core:1.0.4,libgraphics-core.so,x86_64,ready
 androidx.graphics:graphics-path:1.1.0,libandroidx.graphics.path.so,arm64-v8a,ready
 androidx.graphics:graphics-path:1.1.0,libandroidx.graphics.path.so,x86_64,ready
+androidx.sqlite:sqlite-bundled-android:2.7.1,libsqliteJni.so,arm64-v8a,ready
+androidx.sqlite:sqlite-bundled-android:2.7.1,libsqliteJni.so,x86_64,ready
+androidx.tracing:tracing-perfetto-binary:1.0.1,libtracing_perfetto.so,arm64-v8a,ready
+androidx.tracing:tracing-perfetto-binary:1.0.1,libtracing_perfetto.so,x86_64,ready
+app.cash.quickjs:quickjs-android:0.9.2,libquickjs.so,arm64-v8a,pages + shared + relro
+app.cash.quickjs:quickjs-android:0.9.2,libquickjs.so,x86_64,pages + shared + relro
+app.cash.zipline:zipline-android-ndk:1.28.0,libquickjs.so,arm64-v8a,ready
+app.cash.zipline:zipline-android-ndk:1.28.0,libquickjs.so,x86_64,ready
 app.rive:rive-android:11.17.2,libc++_shared.so,arm64-v8a,ready
 app.rive:rive-android:11.17.2,libc++_shared.so,x86_64,ready
 app.rive:rive-android:11.17.2,librive-android.so,arm64-v8a,ready
@@ -12,6 +30,8 @@ cn.rongcloud.sdk:rtc_lib:5.50.0,libRongRTCSupport.so,arm64-v8a,ready
 cn.rongcloud.sdk:rtc_lib:5.50.0,libRongRTCSupport.so,x86_64,ready
 cn.rongcloud.sdk:rtc_lib:5.50.0,lib_Rong_ffmpeg.so,arm64-v8a,ready
 cn.rongcloud.sdk:rtc_lib:5.50.0,lib_Rong_ffmpeg.so,x86_64,ready
+com.adjust.signature:adjust-android-signature:5.8.0,libsigner.so,arm64-v8a,ready
+com.adjust.signature:adjust-android-signature:5.8.0,libsigner.so,x86_64,ready
 com.alphacephei:vosk-android:0.3.75,libvosk.so,arm64-v8a,ready
 com.alphacephei:vosk-android:0.3.75,libvosk.so,x86_64,ready
 com.amap.api:3dmap-location-search:11.3.300_loc11.3.300_sea9.8.1,libAMapSDK_MAP_v11_3_300.so,arm64-v8a,ready
@@ -39,8 +59,32 @@ com.amap.api:navi-3dmap:5.1.0,librtbt800.so,arm64-v8a,ready
 com.amap.api:navi-3dmap:5.1.0,librtbt800.so,x86_64,relro
 com.amap.api:navi-3dmap:5.1.0,libwtbt800.so,arm64-v8a,relro
 com.amap.api:navi-3dmap:5.1.0,libwtbt800.so,x86_64,pages + shared
+com.amazonaws:ivs-player:1.59.0,libplayercore.so,arm64-v8a,ready
+com.amazonaws:ivs-player:1.59.0,libplayercore.so,x86_64,ready
+com.antonkarpenko:ffmpeg-kit-full:3.0.1,libavcodec.so,arm64-v8a,ready
+com.antonkarpenko:ffmpeg-kit-full:3.0.1,libavcodec.so,x86_64,ready
+com.antonkarpenko:ffmpeg-kit-full:3.0.1,libavdevice.so,arm64-v8a,ready
+com.antonkarpenko:ffmpeg-kit-full:3.0.1,libavdevice.so,x86_64,ready
+com.antonkarpenko:ffmpeg-kit-full:3.0.1,libavfilter.so,arm64-v8a,ready
+com.antonkarpenko:ffmpeg-kit-full:3.0.1,libavfilter.so,x86_64,ready
+com.antonkarpenko:ffmpeg-kit-full:3.0.1,libavformat.so,arm64-v8a,ready
+com.antonkarpenko:ffmpeg-kit-full:3.0.1,libavformat.so,x86_64,ready
+com.antonkarpenko:ffmpeg-kit-full:3.0.1,libavutil.so,arm64-v8a,ready
+com.antonkarpenko:ffmpeg-kit-full:3.0.1,libavutil.so,x86_64,ready
+com.antonkarpenko:ffmpeg-kit-full:3.0.1,libc++_shared.so,arm64-v8a,ready
+com.antonkarpenko:ffmpeg-kit-full:3.0.1,libc++_shared.so,x86_64,ready
+com.antonkarpenko:ffmpeg-kit-full:3.0.1,libffmpegkit.so,arm64-v8a,ready
+com.antonkarpenko:ffmpeg-kit-full:3.0.1,libffmpegkit.so,x86_64,ready
+com.antonkarpenko:ffmpeg-kit-full:3.0.1,libffmpegkit_abidetect.so,arm64-v8a,ready
+com.antonkarpenko:ffmpeg-kit-full:3.0.1,libffmpegkit_abidetect.so,x86_64,ready
+com.antonkarpenko:ffmpeg-kit-full:3.0.1,libswresample.so,arm64-v8a,ready
+com.antonkarpenko:ffmpeg-kit-full:3.0.1,libswresample.so,x86_64,ready
+com.antonkarpenko:ffmpeg-kit-full:3.0.1,libswscale.so,arm64-v8a,ready
+com.antonkarpenko:ffmpeg-kit-full:3.0.1,libswscale.so,x86_64,ready
 com.badlogicgames.gdx:gdx-box2d-platform:1.14.2,libgdx-box2d.so,arm64-v8a,ready
 com.badlogicgames.gdx:gdx-box2d-platform:1.14.2,libgdx-box2d.so,x86_64,ready
+com.badlogicgames.gdx:gdx-bullet-platform:1.14.2,libgdx-bullet.so,arm64-v8a,ready
+com.badlogicgames.gdx:gdx-bullet-platform:1.14.2,libgdx-bullet.so,x86_64,ready
 com.badlogicgames.gdx:gdx-freetype-platform:1.14.2,libgdx-freetype.so,arm64-v8a,ready
 com.badlogicgames.gdx:gdx-freetype-platform:1.14.2,libgdx-freetype.so,x86_64,ready
 com.badlogicgames.gdx:gdx-platform:1.14.2,libgdx.so,arm64-v8a,ready
@@ -55,16 +99,42 @@ com.baidu.lbsyun:BaiduMapSDK_Map:9.0.4,libBaiduMapSDK_map_v9_0_0.so,arm64-v8a,re
 com.baidu.lbsyun:BaiduMapSDK_Map:9.0.4,libBaiduMapSDK_map_v9_0_0.so,x86_64,ready
 com.bugsnag:bugsnag-plugin-android-ndk:6.29.0,libbugsnag-ndk.so,arm64-v8a,ready
 com.bugsnag:bugsnag-plugin-android-ndk:6.29.0,libbugsnag-ndk.so,x86_64,ready
+com.bytedance.android:shadowhook:2.0.1,libshadowhook.so,arm64-v8a,ready
+com.bytedance.android:shadowhook:2.0.1,libshadowhook_nothing.so,arm64-v8a,ready
+com.bytedance:bytehook:1.1.2,libbytehook.so,arm64-v8a,ready
+com.bytedance:bytehook:1.1.2,libbytehook.so,x86_64,ready
 com.cossacklabs.com:themis:0.15.5,libthemis_jni.so,arm64-v8a,ready
 com.cossacklabs.com:themis:0.15.5,libthemis_jni.so,x86_64,ready
 com.couchbase.lite:couchbase-lite-android:4.1.3,libLiteCoreJNI.so,arm64-v8a,ready
 com.couchbase.lite:couchbase-lite-android:4.1.3,libLiteCoreJNI.so,x86_64,ready
+com.crashlytics.sdk.android:crashlytics-ndk:2.1.1,libcrashlytics.so,arm64-v8a,ready
+com.crashlytics.sdk.android:crashlytics-ndk:2.1.1,libcrashlytics.so,x86_64,pages + shared + relro
+com.dafruits:webrtc:123.0.0,libjingle_peerconnection_so.so,arm64-v8a,ready
+com.dafruits:webrtc:123.0.0,libjingle_peerconnection_so.so,x86_64,ready
 com.datadoghq:dd-sdk-android-ndk:3.18.0,libdatadog-ndk.so,arm64-v8a,ready
 com.datadoghq:dd-sdk-android-ndk:3.18.0,libdatadog-ndk.so,x86_64,ready
+com.eclipsesource.j2v8:j2v8:6.3.4,libj2v8.so,arm64-v8a,ready
+com.eclipsesource.j2v8:j2v8:6.3.4,libj2v8.so,x86_64,ready
+com.facebook.conceal:conceal:2.0.2,libconcealjni.so,arm64-v8a,ready
+com.facebook.conceal:conceal:2.0.2,libconcealjni.so,x86_64,pages + shared + relro
+com.facebook.conceal:conceal:2.0.2,libfb.so,arm64-v8a,relro
+com.facebook.conceal:conceal:2.0.2,libfb.so,x86_64,pages + shared + relro
 com.facebook.fbjni:fbjni:0.8.1,libc++_shared.so,arm64-v8a,ready
 com.facebook.fbjni:fbjni:0.8.1,libc++_shared.so,x86_64,ready
 com.facebook.fbjni:fbjni:0.8.1,libfbjni.so,arm64-v8a,ready
 com.facebook.fbjni:fbjni:0.8.1,libfbjni.so,x86_64,ready
+com.facebook.flipper:flipper:0.273.0,libcrypto.so,arm64-v8a,pages + relro
+com.facebook.flipper:flipper:0.273.0,libcrypto.so,x86_64,pages + shared + relro
+com.facebook.flipper:flipper:0.273.0,libevent-2.1.so,arm64-v8a,pages + relro
+com.facebook.flipper:flipper:0.273.0,libevent-2.1.so,x86_64,pages + relro
+com.facebook.flipper:flipper:0.273.0,libevent_core-2.1.so,arm64-v8a,pages + shared + relro
+com.facebook.flipper:flipper:0.273.0,libevent_core-2.1.so,x86_64,pages + shared
+com.facebook.flipper:flipper:0.273.0,libevent_extra-2.1.so,arm64-v8a,pages + shared + relro
+com.facebook.flipper:flipper:0.273.0,libevent_extra-2.1.so,x86_64,pages + relro
+com.facebook.flipper:flipper:0.273.0,libflipper.so,arm64-v8a,pages + shared + relro
+com.facebook.flipper:flipper:0.273.0,libflipper.so,x86_64,pages + relro
+com.facebook.flipper:flipper:0.273.0,libssl.so,arm64-v8a,pages + relro
+com.facebook.flipper:flipper:0.273.0,libssl.so,x86_64,pages + relro
 com.facebook.fresco:imagepipeline-native:3.10.0,libimagepipeline.so,arm64-v8a,ready
 com.facebook.fresco:imagepipeline-native:3.10.0,libimagepipeline.so,x86_64,ready
 com.facebook.fresco:nativeimagefilters:3.10.0,libnative-filters.so,arm64-v8a,ready
@@ -73,6 +143,32 @@ com.facebook.fresco:nativeimagetranscoder:3.10.0,libnative-imagetranscoder.so,ar
 com.facebook.fresco:nativeimagetranscoder:3.10.0,libnative-imagetranscoder.so,x86_64,ready
 com.facebook.react:hermes-android:0.82.1,libhermesvm.so,arm64-v8a,ready
 com.facebook.react:hermes-android:0.82.1,libhermesvm.so,x86_64,ready
+com.facebook.react:react-android:0.89.1,libc++_shared.so,arm64-v8a,ready
+com.facebook.react:react-android:0.89.1,libc++_shared.so,x86_64,ready
+com.facebook.react:react-android:0.89.1,libfbjni.so,arm64-v8a,ready
+com.facebook.react:react-android:0.89.1,libfbjni.so,x86_64,ready
+com.facebook.react:react-android:0.89.1,libhermestooling.so,arm64-v8a,ready
+com.facebook.react:react-android:0.89.1,libhermestooling.so,x86_64,ready
+com.facebook.react:react-android:0.89.1,libjsi.so,arm64-v8a,ready
+com.facebook.react:react-android:0.89.1,libjsi.so,x86_64,ready
+com.facebook.react:react-android:0.89.1,libreactnative.so,arm64-v8a,ready
+com.facebook.react:react-android:0.89.1,libreactnative.so,x86_64,ready
+com.facebook.spectrum:spectrum-core:1.3.0,libc++_shared.so,arm64-v8a,pages + shared + relro
+com.facebook.spectrum:spectrum-core:1.3.0,libc++_shared.so,x86_64,pages + relro
+com.facebook.spectrum:spectrum-core:1.3.0,libspectrum.so,arm64-v8a,pages + shared
+com.facebook.spectrum:spectrum-core:1.3.0,libspectrum.so,x86_64,pages + shared + relro
+com.facebook.spectrum:spectrum-core:1.3.0,libspectrumcpp.so,arm64-v8a,pages + shared + relro
+com.facebook.spectrum:spectrum-core:1.3.0,libspectrumcpp.so,x86_64,pages
+com.facebook.spectrum:spectrum-core:1.3.0,libspectrumfbjni.so,arm64-v8a,pages + shared
+com.facebook.spectrum:spectrum-core:1.3.0,libspectrumfbjni.so,x86_64,pages + relro
+com.facebook.yoga:yoga:3.2.1,libyoga.so,arm64-v8a,ready
+com.facebook.yoga:yoga:3.2.1,libyoga.so,x86_64,ready
+com.github.axet:lame:1.0.9,liblamejni.so,arm64-v8a,relro
+com.github.axet:lame:1.0.9,liblamejni.so,x86_64,pages + shared + relro
+com.github.axet:opus:1.0.6,libopusjni.so,arm64-v8a,relro
+com.github.axet:opus:1.0.6,libopusjni.so,x86_64,pages + shared + relro
+com.github.axet:vorbis:1.0.6,libvorbisjni.so,arm64-v8a,relro
+com.github.axet:vorbis:1.0.6,libvorbisjni.so,x86_64,pages + shared
 com.github.barteksc:pdfium-android:1.9.0,libc++_shared.so,arm64-v8a,relro
 com.github.barteksc:pdfium-android:1.9.0,libc++_shared.so,x86_64,pages + shared + relro
 com.github.barteksc:pdfium-android:1.9.0,libjniPdfium.so,arm64-v8a,relro
@@ -83,6 +179,8 @@ com.github.barteksc:pdfium-android:1.9.0,libmodpdfium.so,arm64-v8a,pages + share
 com.github.barteksc:pdfium-android:1.9.0,libmodpdfium.so,x86_64,pages + shared + relro
 com.github.barteksc:pdfium-android:1.9.0,libmodpng.so,arm64-v8a,pages + relro
 com.github.barteksc:pdfium-android:1.9.0,libmodpng.so,x86_64,pages + shared
+com.github.joshjdevl.libsodiumjni:libsodium-jni-aar:2.0.2,libsodiumjni.so,arm64-v8a,relro
+com.github.joshjdevl.libsodiumjni:libsodium-jni-aar:2.0.2,libsodiumjni.so,x86_64,pages + shared
 com.github.luben:zstd-jni:1.6.0-3,libzstd-jni-1.6.0-3.so,arm64-v8a,ready
 com.github.luben:zstd-jni:1.6.0-3,libzstd-jni-1.6.0-3.so,x86_64,ready
 com.github.mhiew:pdfium-android:1.9.2,libc++_shared.so,arm64-v8a,pages + shared + relro
@@ -95,6 +193,22 @@ com.github.mhiew:pdfium-android:1.9.2,libmodpdfium.so,arm64-v8a,pages + shared +
 com.github.mhiew:pdfium-android:1.9.2,libmodpdfium.so,x86_64,pages + shared + relro
 com.github.mhiew:pdfium-android:1.9.2,libmodpng.so,arm64-v8a,pages + relro
 com.github.mhiew:pdfium-android:1.9.2,libmodpng.so,x86_64,pages + shared
+com.github.wseemann:FFmpegMediaMetadataRetriever-native:1.0.23,libavcodec.so,arm64-v8a,ready
+com.github.wseemann:FFmpegMediaMetadataRetriever-native:1.0.23,libavcodec.so,x86_64,ready
+com.github.wseemann:FFmpegMediaMetadataRetriever-native:1.0.23,libavformat.so,arm64-v8a,ready
+com.github.wseemann:FFmpegMediaMetadataRetriever-native:1.0.23,libavformat.so,x86_64,ready
+com.github.wseemann:FFmpegMediaMetadataRetriever-native:1.0.23,libavutil.so,arm64-v8a,ready
+com.github.wseemann:FFmpegMediaMetadataRetriever-native:1.0.23,libavutil.so,x86_64,ready
+com.github.wseemann:FFmpegMediaMetadataRetriever-native:1.0.23,libcrypto.so,arm64-v8a,ready
+com.github.wseemann:FFmpegMediaMetadataRetriever-native:1.0.23,libcrypto.so,x86_64,ready
+com.github.wseemann:FFmpegMediaMetadataRetriever-native:1.0.23,libffmpeg_mediametadataretriever_jni.so,arm64-v8a,ready
+com.github.wseemann:FFmpegMediaMetadataRetriever-native:1.0.23,libffmpeg_mediametadataretriever_jni.so,x86_64,ready
+com.github.wseemann:FFmpegMediaMetadataRetriever-native:1.0.23,libssl.so,arm64-v8a,ready
+com.github.wseemann:FFmpegMediaMetadataRetriever-native:1.0.23,libssl.so,x86_64,ready
+com.github.wseemann:FFmpegMediaMetadataRetriever-native:1.0.23,libswscale.so,arm64-v8a,ready
+com.github.wseemann:FFmpegMediaMetadataRetriever-native:1.0.23,libswscale.so,x86_64,ready
+com.github.zjupure:webpdecoder:2.8.5.0.10,libglide-webp.so,arm64-v8a,ready
+com.github.zjupure:webpdecoder:2.8.5.0.10,libglide-webp.so,x86_64,ready
 com.google.ai.edge.litert:litert-gpu:1.0.1,libtensorflowlite_gpu_jni.so,arm64-v8a,ready
 com.google.ai.edge.litert:litert-gpu:1.0.1,libtensorflowlite_gpu_jni.so,x86_64,pages + shared + relro
 com.google.ai.edge.litert:litert-gpu:2.5.0,libLiteRtClGlAccelerator.so,arm64-v8a,ready
@@ -103,8 +217,30 @@ com.google.ai.edge.litert:litert:1.0.1,libtensorflowlite_jni.so,arm64-v8a,ready
 com.google.ai.edge.litert:litert:1.0.1,libtensorflowlite_jni.so,x86_64,pages + shared + relro
 com.google.ai.edge.litert:litert:2.5.0,libLiteRt.so,arm64-v8a,ready
 com.google.ai.edge.litert:litert:2.5.0,libLiteRt.so,x86_64,ready
+com.google.ai.edge.litertlm:litertlm-android:0.18.0,liblitertlm_jni.so,arm64-v8a,ready
+com.google.ai.edge.litertlm:litertlm-android:0.18.0,liblitertlm_jni.so,x86_64,ready
+com.google.android.filament:filament-android:1.77.3,libfilament-jni.so,arm64-v8a,ready
+com.google.android.filament:filament-android:1.77.3,libfilament-jni.so,x86_64,ready
+com.google.android.filament:filament-android:1.82.0,libfilament-jni.so,arm64-v8a,ready
+com.google.android.filament:filament-android:1.82.0,libfilament-jni.so,x86_64,ready
+com.google.android.filament:filament-utils-android:1.77.3,libfilament-utils-jni.so,arm64-v8a,ready
+com.google.android.filament:filament-utils-android:1.77.3,libfilament-utils-jni.so,x86_64,ready
+com.google.android.filament:gltfio-android:1.77.3,libgltfio-jni.so,arm64-v8a,ready
+com.google.android.filament:gltfio-android:1.77.3,libgltfio-jni.so,x86_64,ready
+com.google.android.filament:gltfio-android:1.82.0,libgltfio-jni.so,arm64-v8a,ready
+com.google.android.filament:gltfio-android:1.82.0,libgltfio-jni.so,x86_64,ready
 com.google.android.gms:play-services-vision-face-contour-internal:16.1.0,libface_detector_v2_jni.so,arm64-v8a,pages + shared + relro
 com.google.android.gms:play-services-vision-face-contour-internal:16.1.0,libface_detector_v2_jni.so,x86_64,pages + shared
+com.google.ar.sceneform:animation:1.17.1,libsceneform_animation.so,arm64-v8a,pages + relro
+com.google.ar.sceneform:animation:1.17.1,libsceneform_animation.so,x86_64,pages + shared + relro
+com.google.ar.sceneform:assets:1.17.1,libconverter_jni.so,arm64-v8a,pages + shared + relro
+com.google.ar.sceneform:assets:1.17.1,libconverter_jni.so,x86_64,pages + shared + relro
+com.google.ar.sceneform:core:1.17.1,libarsceneview_jni.so,arm64-v8a,pages + relro
+com.google.ar.sceneform:core:1.17.1,libarsceneview_jni.so,x86_64,pages + relro
+com.google.ar:core:1.57.0,libarcore_sdk_c.so,arm64-v8a,ready
+com.google.ar:core:1.57.0,libarcore_sdk_c.so,x86_64,ready
+com.google.ar:core:1.57.0,libarcore_sdk_jni.so,arm64-v8a,ready
+com.google.ar:core:1.57.0,libarcore_sdk_jni.so,x86_64,ready
 com.google.ar:core:1.58.0,libarcore_sdk_c.so,arm64-v8a,ready
 com.google.ar:core:1.58.0,libarcore_sdk_c.so,x86_64,ready
 com.google.ar:core:1.58.0,libarcore_sdk_jni.so,arm64-v8a,ready
@@ -117,22 +253,54 @@ com.google.firebase:firebase-crashlytics-ndk:21.1.1,libcrashlytics-trampoline.so
 com.google.firebase:firebase-crashlytics-ndk:21.1.1,libcrashlytics-trampoline.so,x86_64,ready
 com.google.firebase:firebase-crashlytics-ndk:21.1.1,libcrashlytics.so,arm64-v8a,ready
 com.google.firebase:firebase-crashlytics-ndk:21.1.1,libcrashlytics.so,x86_64,ready
+com.google.mediapipe:tasks-audio:1.5.0,libmediapipe_tasks_audio_jni.so,arm64-v8a,ready
+com.google.mediapipe:tasks-audio:1.5.0,libmediapipe_tasks_audio_jni.so,x86_64,ready
+com.google.mediapipe:tasks-core:1.5.0,libmediapipe_tasks_jni.so,arm64-v8a,ready
+com.google.mediapipe:tasks-core:1.5.0,libmediapipe_tasks_jni.so,x86_64,ready
+com.google.mediapipe:tasks-genai:0.10.35,libllm_inference_engine_jni.so,arm64-v8a,ready
+com.google.mediapipe:tasks-genai:0.10.35,libllm_inference_engine_jni.so,x86_64,ready
+com.google.mediapipe:tasks-text:1.5.0,libmediapipe_tasks_textgenai_jni.so,arm64-v8a,ready
+com.google.mediapipe:tasks-text:1.5.0,libmediapipe_tasks_textgenai_jni.so,x86_64,ready
 com.google.mlkit:barcode-scanning:17.3.0,libbarhopper_v3.so,arm64-v8a,ready
 com.google.mlkit:barcode-scanning:17.3.0,libbarhopper_v3.so,x86_64,ready
+com.google.mlkit:digital-ink-recognition:19.0.0,libdigitalink.so,arm64-v8a,ready
+com.google.mlkit:digital-ink-recognition:19.0.0,libdigitalink.so,x86_64,ready
+com.google.mlkit:entity-extraction:16.0.0-beta6,libtextclassifier3_jni_tclib.so,arm64-v8a,ready
+com.google.mlkit:entity-extraction:16.0.0-beta6,libtextclassifier3_jni_tclib.so,x86_64,ready
 com.google.mlkit:face-detection:16.1.7,libface_detector_v2_jni.so,arm64-v8a,ready
 com.google.mlkit:face-detection:16.1.7,libface_detector_v2_jni.so,x86_64,ready
+com.google.mlkit:language-id:17.0.6,liblanguage_id_l2c_jni.so,arm64-v8a,ready
+com.google.mlkit:language-id:17.0.6,liblanguage_id_l2c_jni.so,x86_64,ready
 com.google.mlkit:mediapipe-internal:16.0.0,libxeno_native.so,arm64-v8a,pages + shared + relro
 com.google.mlkit:mediapipe-internal:16.0.0,libxeno_native.so,x86_64,pages + relro
+com.google.mlkit:mediapipe-internal:17.0.0-beta10,libxeno_native.so,arm64-v8a,ready
+com.google.mlkit:mediapipe-internal:17.0.0-beta10,libxeno_native.so,x86_64,ready
+com.google.mlkit:smart-reply:17.0.4,libpredictor_jni.so,arm64-v8a,ready
+com.google.mlkit:smart-reply:17.0.4,libpredictor_jni.so,x86_64,ready
+com.google.mlkit:text-recognition-bundled-common:17.0.0,libmlkit_google_ocr_pipeline.so,arm64-v8a,ready
+com.google.mlkit:text-recognition-bundled-common:17.0.0,libmlkit_google_ocr_pipeline.so,x86_64,ready
+com.google.mlkit:translate:17.0.3,libtranslate_jni.so,arm64-v8a,ready
+com.google.mlkit:translate:17.0.3,libtranslate_jni.so,x86_64,ready
+com.google.mlkit:vision-internal-vkp:18.2.3,libmlkitcommonpipeline.so,arm64-v8a,ready
+com.google.mlkit:vision-internal-vkp:18.2.3,libmlkitcommonpipeline.so,x86_64,ready
 com.google.oboe:oboe:1.11.2,liboboe.so,arm64-v8a,ready
 com.google.oboe:oboe:1.11.2,liboboe.so,x86_64,ready
 com.goterl:lazysodium-android:5.2.0,libsodium.so,arm64-v8a,ready
 com.goterl:lazysodium-android:5.2.0,libsodium.so,x86_64,ready
+com.infobip:google-webrtc:1.0.48228,libjingle_peerconnection_so.so,arm64-v8a,ready
+com.infobip:google-webrtc:1.0.48228,libjingle_peerconnection_so.so,x86_64,ready
 com.instabug.library:instabug-ndk-crash:16.0.2,libibg-ndk-crash-lib.so,arm64-v8a,ready
 com.instabug.library:instabug-ndk-crash:16.0.2,libibg-ndk-crash-lib.so,x86_64,ready
 com.iqiyi.xcrash:xcrash-android-lib:3.1.0,libxcrash.so,arm64-v8a,pages + shared + relro
 com.iqiyi.xcrash:xcrash-android-lib:3.1.0,libxcrash.so,x86_64,pages + shared + relro
 com.iqiyi.xcrash:xcrash-android-lib:3.1.0,libxcrash_dumper.so,arm64-v8a,pages + shared
 com.iqiyi.xcrash:xcrash-android-lib:3.1.0,libxcrash_dumper.so,x86_64,pages + relro
+com.lambdapioneer.argon2kt:argon2kt:1.6.0,libargon2jni.so,arm64-v8a,ready
+com.lambdapioneer.argon2kt:argon2kt:1.6.0,libargon2jni.so,x86_64,ready
+com.lambdapioneer.argon2kt:argon2kt:1.6.0,libargon2native.so,arm64-v8a,ready
+com.lambdapioneer.argon2kt:argon2kt:1.6.0,libargon2native.so,x86_64,ready
+com.linkedin.android.litr:litr:1.5.9,liblitr-jni.so,arm64-v8a,ready
+com.linkedin.android.litr:litr:1.5.9,liblitr-jni.so,x86_64,ready
 com.mapbox.mapboxsdk:mapbox-android-sdk:9.2.1,libmapbox-gl.so,arm64-v8a,ready
 com.mapbox.mapboxsdk:mapbox-android-sdk:9.2.1,libmapbox-gl.so,x86_64,pages + shared
 com.mapzen.tangram:tangram:0.17.1,libc++_shared.so,arm64-v8a,pages + shared + relro
@@ -153,20 +321,68 @@ com.microsoft.cognitiveservices.speech:client-sdk:1.53.2,libMicrosoft.CognitiveS
 com.microsoft.cognitiveservices.speech:client-sdk:1.53.2,libMicrosoft.CognitiveServices.Speech.extension.silk_codec.so,x86_64,ready
 com.microsoft.cognitiveservices.speech:client-sdk:1.53.2,libMicrosoft.CognitiveServices.Speech.java.bindings.so,arm64-v8a,ready
 com.microsoft.cognitiveservices.speech:client-sdk:1.53.2,libMicrosoft.CognitiveServices.Speech.java.bindings.so,x86_64,ready
+com.microsoft.onnxruntime:onnxruntime-android:1.32.0,libonnxruntime.so,arm64-v8a,ready
+com.microsoft.onnxruntime:onnxruntime-android:1.32.0,libonnxruntime.so,x86_64,ready
+com.microsoft.onnxruntime:onnxruntime-android:1.32.0,libonnxruntime4j_jni.so,arm64-v8a,ready
+com.microsoft.onnxruntime:onnxruntime-android:1.32.0,libonnxruntime4j_jni.so,x86_64,ready
+com.microsoft.onnxruntime:onnxruntime-extensions-android:0.13.0,libonnxruntime_extensions4j_jni.so,arm64-v8a,pages + shared + relro
+com.microsoft.onnxruntime:onnxruntime-extensions-android:0.13.0,libonnxruntime_extensions4j_jni.so,x86_64,pages + shared + relro
+com.microsoft.onnxruntime:onnxruntime-extensions-android:0.13.0,libortextensions.so,arm64-v8a,pages + shared
+com.microsoft.onnxruntime:onnxruntime-extensions-android:0.13.0,libortextensions.so,x86_64,pages + shared + relro
+com.moizhassan.ffmpeg:ffmpeg-kit-16kb:6.1.1,libavcodec.so,arm64-v8a,ready
+com.moizhassan.ffmpeg:ffmpeg-kit-16kb:6.1.1,libavcodec.so,x86_64,ready
+com.moizhassan.ffmpeg:ffmpeg-kit-16kb:6.1.1,libavdevice.so,arm64-v8a,ready
+com.moizhassan.ffmpeg:ffmpeg-kit-16kb:6.1.1,libavdevice.so,x86_64,ready
+com.moizhassan.ffmpeg:ffmpeg-kit-16kb:6.1.1,libavfilter.so,arm64-v8a,ready
+com.moizhassan.ffmpeg:ffmpeg-kit-16kb:6.1.1,libavfilter.so,x86_64,ready
+com.moizhassan.ffmpeg:ffmpeg-kit-16kb:6.1.1,libavformat.so,arm64-v8a,ready
+com.moizhassan.ffmpeg:ffmpeg-kit-16kb:6.1.1,libavformat.so,x86_64,ready
+com.moizhassan.ffmpeg:ffmpeg-kit-16kb:6.1.1,libavutil.so,arm64-v8a,ready
+com.moizhassan.ffmpeg:ffmpeg-kit-16kb:6.1.1,libavutil.so,x86_64,ready
+com.moizhassan.ffmpeg:ffmpeg-kit-16kb:6.1.1,libc++_shared.so,arm64-v8a,ready
+com.moizhassan.ffmpeg:ffmpeg-kit-16kb:6.1.1,libc++_shared.so,x86_64,ready
+com.moizhassan.ffmpeg:ffmpeg-kit-16kb:6.1.1,libffmpegkit.so,arm64-v8a,ready
+com.moizhassan.ffmpeg:ffmpeg-kit-16kb:6.1.1,libffmpegkit.so,x86_64,ready
+com.moizhassan.ffmpeg:ffmpeg-kit-16kb:6.1.1,libffmpegkit_abidetect.so,arm64-v8a,ready
+com.moizhassan.ffmpeg:ffmpeg-kit-16kb:6.1.1,libffmpegkit_abidetect.so,x86_64,ready
+com.moizhassan.ffmpeg:ffmpeg-kit-16kb:6.1.1,libswresample.so,arm64-v8a,ready
+com.moizhassan.ffmpeg:ffmpeg-kit-16kb:6.1.1,libswresample.so,x86_64,ready
+com.moizhassan.ffmpeg:ffmpeg-kit-16kb:6.1.1,libswscale.so,arm64-v8a,ready
+com.moizhassan.ffmpeg:ffmpeg-kit-16kb:6.1.1,libswscale.so,x86_64,ready
 com.netease.nimlib:basesdk:10.11.2,libtraceroute.so,arm64-v8a,ready
 com.netease.nimlib:basesdk:10.11.2,libtraceroute.so,x86_64,ready
 com.newrelic.agent.android:agent-ndk:1.1.6,libagent-ndk.so,arm64-v8a,ready
 com.newrelic.agent.android:agent-ndk:1.1.6,libagent-ndk.so,x86_64,ready
+com.opentok.android:opentok-android-sdk:2.36.1,libopentok.so,arm64-v8a,ready
+com.opentok.android:opentok-android-sdk:2.36.1,libopentok.so,x86_64,ready
+com.quickbirdstudios:opencv-contrib:4.5.3,libc++_shared.so,arm64-v8a,pages + shared + relro
+com.quickbirdstudios:opencv-contrib:4.5.3,libc++_shared.so,x86_64,pages + relro
+com.quickbirdstudios:opencv-contrib:4.5.3,libopencv_java4.so,arm64-v8a,pages + relro
+com.quickbirdstudios:opencv-contrib:4.5.3,libopencv_java4.so,x86_64,pages
 com.quickbirdstudios:opencv:4.5.3,libc++_shared.so,arm64-v8a,pages + shared + relro
 com.quickbirdstudios:opencv:4.5.3,libc++_shared.so,x86_64,pages + relro
 com.quickbirdstudios:opencv:4.5.3,libopencv_java4.so,arm64-v8a,pages + shared
 com.quickbirdstudios:opencv:4.5.3,libopencv_java4.so,x86_64,pages + shared
+com.rmtheis:tess-two:9.1.0,libjpgt.so,arm64-v8a,ready
+com.rmtheis:tess-two:9.1.0,libjpgt.so,x86_64,pages + shared + relro
+com.rmtheis:tess-two:9.1.0,liblept.so,arm64-v8a,relro
+com.rmtheis:tess-two:9.1.0,liblept.so,x86_64,pages + shared + relro
+com.rmtheis:tess-two:9.1.0,libpngt.so,arm64-v8a,relro
+com.rmtheis:tess-two:9.1.0,libpngt.so,x86_64,pages + shared + relro
+com.rmtheis:tess-two:9.1.0,libtess.so,arm64-v8a,relro
+com.rmtheis:tess-two:9.1.0,libtess.so,x86_64,pages + shared + relro
 com.scandit.datacapture:core:8.7.6,libbar.so,arm64-v8a,ready
 com.scandit.datacapture:core:8.7.6,libbar.so,x86_64,ready
 com.scandit.datacapture:core:8.7.6,libscanditsdk.so,arm64-v8a,ready
 com.scandit.datacapture:core:8.7.6,libscanditsdk.so,x86_64,ready
 com.scandit.datacapture:core:8.7.6,libsdc-core.so,arm64-v8a,ready
 com.scandit.datacapture:core:8.7.6,libsdc-core.so,x86_64,ready
+com.scottyab:rootbeer-lib:0.1.2,libtoolChecker.so,arm64-v8a,ready
+com.scottyab:rootbeer-lib:0.1.2,libtoolChecker.so,x86_64,ready
+com.snappydb:snappydb-lib:0.5.2,libsnappydb-native.so,arm64-v8a,relro
+com.snappydb:snappydb-lib:0.5.2,libsnappydb-native.so,x86_64,pages + relro
+com.squareup.duktape:duktape-android:1.4.0,libduktape.so,arm64-v8a,pages + shared
+com.squareup.duktape:duktape-android:1.4.0,libduktape.so,x86_64,pages + relro
 com.tencent.bugly:bugly-pro:4.4.8.5,libBugly_Native.so,arm64-v8a,pages + shared + relro
 com.tencent.bugly:bugly-pro:4.4.8.5,libBugly_Native.so,x86_64,pages + shared + relro
 com.tencent.bugly:bugly-pro:4.4.8.5,libbugly_dumper.so,arm64-v8a,pages + shared
@@ -201,6 +417,19 @@ com.tencent.liteav:LiteAVSDK_Smart:12.7.0.19072,libtxffmpeg.so,arm64-v8a,ready
 com.tencent.liteav:LiteAVSDK_Smart:12.7.0.19072,libtxffmpeg.so,x86_64,ready
 com.tencent.liteav:LiteAVSDK_Smart:12.7.0.19072,libtxsoundtouch.so,arm64-v8a,ready
 com.tencent.liteav:LiteAVSDK_Smart:12.7.0.19072,libtxsoundtouch.so,x86_64,ready
+com.tencent.matrix:matrix-io-canary:2.1.0,libio-canary.so,arm64-v8a,pages + relro
+com.tencent.matrix:matrix-io-canary:2.1.0,libio-canary.so,x86_64,pages + shared + relro
+com.tencent.matrix:matrix-trace-canary:2.1.0,libtrace-canary.so,arm64-v8a,pages + shared + relro
+com.tencent.tav:libpag:4.5.102,libffavc.so,arm64-v8a,ready
+com.tencent.tav:libpag:4.5.102,libffavc.so,x86_64,ready
+com.tencent.tav:libpag:4.5.102,libpag.so,arm64-v8a,ready
+com.tencent.tav:libpag:4.5.102,libpag.so,x86_64,ready
+com.tencent.wcdb:main:2.1.15,libWCDB.so,arm64-v8a,ready
+com.tencent.wcdb:main:2.1.15,libWCDB.so,x86_64,ready
+com.tencent.wcdb:main:2.1.15,libc++_shared.so,arm64-v8a,ready
+com.tencent.wcdb:main:2.1.15,libc++_shared.so,x86_64,ready
+com.tencent.wcdb:wcdb-android:1.1-19,libwcdb.so,arm64-v8a,relro
+com.tencent.wcdb:wcdb-android:1.1-19,libwcdb.so,x86_64,pages + shared + relro
 com.tencent:mmkv-static:2.5.0,libmmkv.so,arm64-v8a,ready
 com.tencent:mmkv-static:2.5.0,libmmkv.so,x86_64,ready
 com.tencent:mmkv:2.5.0,libmmkv.so,arm64-v8a,ready
@@ -210,8 +439,26 @@ com.twilio:video-android:7.11.0,libtwilio_video_android_so.so,x86_64,ready
 com.twilio:voice-android:6.11.1,libtwilio_voice_android_so.so,arm64-v8a,ready
 com.twilio:voice-android:6.11.1,libtwilio_voice_android_so.so,x86_64,ready
 com.umeng.umsdk:asms:1.8.7.2,libumeng-spy.so,arm64-v8a,ready
+com.vonage:client-sdk-video:2.36.0,libopentok.so,arm64-v8a,ready
+com.vonage:client-sdk-video:2.36.0,libopentok.so,x86_64,ready
+com.wireguard.android:tunnel:1.0.20260102,libwg-go.so,arm64-v8a,ready
+com.wireguard.android:tunnel:1.0.20260102,libwg-go.so,x86_64,ready
+com.wireguard.android:tunnel:1.0.20260102,libwg-quick.so,arm64-v8a,ready
+com.wireguard.android:tunnel:1.0.20260102,libwg-quick.so,x86_64,ready
+com.wireguard.android:tunnel:1.0.20260102,libwg.so,arm64-v8a,ready
+com.wireguard.android:tunnel:1.0.20260102,libwg.so,x86_64,ready
 com.yandex.android:maps.mobile:4.45.0-full,libmaps-mobile.so,arm64-v8a,ready
 com.yandex.android:maps.mobile:4.45.0-full,libmaps-mobile.so,x86_64,ready
+cz.adaptech.tesseract4android:tesseract4android:4.9.0,libjpeg.so,arm64-v8a,ready
+cz.adaptech.tesseract4android:tesseract4android:4.9.0,libjpeg.so,x86_64,ready
+cz.adaptech.tesseract4android:tesseract4android:4.9.0,libleptonica.so,arm64-v8a,ready
+cz.adaptech.tesseract4android:tesseract4android:4.9.0,libleptonica.so,x86_64,ready
+cz.adaptech.tesseract4android:tesseract4android:4.9.0,libpngx.so,arm64-v8a,ready
+cz.adaptech.tesseract4android:tesseract4android:4.9.0,libpngx.so,x86_64,ready
+cz.adaptech.tesseract4android:tesseract4android:4.9.0,libtesseract.so,arm64-v8a,ready
+cz.adaptech.tesseract4android:tesseract4android:4.9.0,libtesseract.so,x86_64,ready
+info.guardianproject:tor-android:0.4.9.18.1,libtor.so,arm64-v8a,ready
+info.guardianproject:tor-android:0.4.9.18.1,libtor.so,x86_64,ready
 io.agora.rtc:aiaec:4.6.4,libagora_ai_echo_cancellation_extension.so,arm64-v8a,ready
 io.agora.rtc:aiaec:4.6.4,libagora_ai_echo_cancellation_extension.so,x86_64,ready
 io.agora.rtc:ains:4.6.4,libagora_ai_noise_suppression_extension.so,arm64-v8a,ready
@@ -257,8 +504,36 @@ io.agora.rtc:voice-rtc-basic:4.6.4,libagora-rtc-sdk.so,arm64-v8a,ready
 io.agora.rtc:voice-rtc-basic:4.6.4,libagora-rtc-sdk.so,x86_64,ready
 io.agora.rtc:voice-rtc-basic:4.6.4,libagora-soundtouch.so,arm64-v8a,ready
 io.agora.rtc:voice-rtc-basic:4.6.4,libagora-soundtouch.so,x86_64,ready
+io.card:android-sdk:5.5.1,libcardioDecider.so,arm64-v8a,relro
+io.card:android-sdk:5.5.1,libcardioDecider.so,x86_64,pages + shared + relro
+io.card:android-sdk:5.5.1,libcardioRecognizer.so,arm64-v8a,relro
+io.card:android-sdk:5.5.1,libcardioRecognizer.so,x86_64,pages + shared
+io.card:android-sdk:5.5.1,libcardioRecognizer_tegra2.so,arm64-v8a,relro
+io.card:android-sdk:5.5.1,libcardioRecognizer_tegra2.so,x86_64,pages + shared + relro
+io.card:android-sdk:5.5.1,libopencv_core.so,arm64-v8a,relro
+io.card:android-sdk:5.5.1,libopencv_core.so,x86_64,pages + relro
+io.card:android-sdk:5.5.1,libopencv_imgproc.so,arm64-v8a,relro
+io.card:android-sdk:5.5.1,libopencv_imgproc.so,x86_64,pages + shared + relro
 io.embrace:embrace-android-instrumentation-crash-ndk:9.5.1,libembrace-native.so,arm64-v8a,ready
 io.embrace:embrace-android-instrumentation-crash-ndk:9.5.1,libembrace-native.so,x86_64,ready
+io.getstream:stream-webrtc-android:1.3.10,libjingle_peerconnection_so.so,arm64-v8a,ready
+io.getstream:stream-webrtc-android:1.3.10,libjingle_peerconnection_so.so,x86_64,ready
+io.github.anilbeesetti:nextlib-media3ext:1.12.0-rc02-0.21.0,libass.so,arm64-v8a,ready
+io.github.anilbeesetti:nextlib-media3ext:1.12.0-rc02-0.21.0,libass.so,x86_64,ready
+io.github.anilbeesetti:nextlib-media3ext:1.12.0-rc02-0.21.0,libavcodec.so,arm64-v8a,ready
+io.github.anilbeesetti:nextlib-media3ext:1.12.0-rc02-0.21.0,libavcodec.so,x86_64,ready
+io.github.anilbeesetti:nextlib-media3ext:1.12.0-rc02-0.21.0,libavformat.so,arm64-v8a,ready
+io.github.anilbeesetti:nextlib-media3ext:1.12.0-rc02-0.21.0,libavformat.so,x86_64,ready
+io.github.anilbeesetti:nextlib-media3ext:1.12.0-rc02-0.21.0,libavutil.so,arm64-v8a,ready
+io.github.anilbeesetti:nextlib-media3ext:1.12.0-rc02-0.21.0,libavutil.so,x86_64,ready
+io.github.anilbeesetti:nextlib-media3ext:1.12.0-rc02-0.21.0,libmedia3ext.so,arm64-v8a,ready
+io.github.anilbeesetti:nextlib-media3ext:1.12.0-rc02-0.21.0,libmedia3ext.so,x86_64,ready
+io.github.anilbeesetti:nextlib-media3ext:1.12.0-rc02-0.21.0,libswresample.so,arm64-v8a,ready
+io.github.anilbeesetti:nextlib-media3ext:1.12.0-rc02-0.21.0,libswresample.so,x86_64,ready
+io.github.anilbeesetti:nextlib-media3ext:1.12.0-rc02-0.21.0,libswscale.so,arm64-v8a,ready
+io.github.anilbeesetti:nextlib-media3ext:1.12.0-rc02-0.21.0,libswscale.so,x86_64,ready
+io.github.dokar3:quickjs-kt-android:1.1.5,libquickjs.so,arm64-v8a,ready
+io.github.dokar3:quickjs-kt-android:1.1.5,libquickjs.so,x86_64,ready
 io.github.oothp:pdfium-android:1.9.4,libc++_shared.so,arm64-v8a,ready
 io.github.oothp:pdfium-android:1.9.4,libc++_shared.so,x86_64,ready
 io.github.oothp:pdfium-android:1.9.4,libjniPdfium.so,arm64-v8a,ready
@@ -269,6 +544,10 @@ io.github.oothp:pdfium-android:1.9.4,libmodpdfium.so,arm64-v8a,ready
 io.github.oothp:pdfium-android:1.9.4,libmodpdfium.so,x86_64,ready
 io.github.oothp:pdfium-android:1.9.4,libmodpng.so,arm64-v8a,ready
 io.github.oothp:pdfium-android:1.9.4,libmodpng.so,x86_64,ready
+io.github.webrtc-sdk:android:150.7871.10,libjingle_peerconnection_so.so,arm64-v8a,ready
+io.github.webrtc-sdk:android:150.7871.10,libjingle_peerconnection_so.so,x86_64,ready
+io.github.zxing-cpp:android:3.2.3,libzxingcpp_android.so,arm64-v8a,ready
+io.github.zxing-cpp:android:3.2.3,libzxingcpp_android.so,x86_64,ready
 io.legere:pdfiumandroid-core:2.0.3,libpdfium.so,arm64-v8a,ready
 io.legere:pdfiumandroid-core:2.0.3,libpdfium.so,x86_64,ready
 io.legere:pdfiumandroid-core:2.0.3,libpdfiumandroid.so,arm64-v8a,ready
@@ -281,16 +560,30 @@ io.sentry:sentry-native-ndk:0.17.8,libsentry-android.so,arm64-v8a,ready
 io.sentry:sentry-native-ndk:0.17.8,libsentry-android.so,x86_64,ready
 io.sentry:sentry-native-ndk:0.17.8,libsentry.so,arm64-v8a,ready
 io.sentry:sentry-native-ndk:0.17.8,libsentry.so,x86_64,ready
+jp.co.cyberagent.android:gpuimage:2.1.0,libyuv-decoder.so,arm64-v8a,pages + shared
+jp.co.cyberagent.android:gpuimage:2.1.0,libyuv-decoder.so,x86_64,pages + shared
+me.dm7.barcodescanner:zbar:1.9.8,libiconv.so,arm64-v8a,relro
+me.dm7.barcodescanner:zbar:1.9.8,libiconv.so,x86_64,pages + relro
+me.dm7.barcodescanner:zbar:1.9.8,libzbarjni.so,arm64-v8a,ready
+me.dm7.barcodescanner:zbar:1.9.8,libzbarjni.so,x86_64,pages + shared
 net.java.dev.jna:jna:5.19.1,libjnidispatch.so,arm64-v8a,ready
 net.java.dev.jna:jna:5.19.1,libjnidispatch.so,x86_64,ready
 net.zetetic:android-database-sqlcipher:4.5.4,libsqlcipher.so,arm64-v8a,pages + shared + relro
 net.zetetic:android-database-sqlcipher:4.5.4,libsqlcipher.so,x86_64,pages + shared + relro
 net.zetetic:sqlcipher-android:4.22.0,libsqlcipher.so,arm64-v8a,ready
 net.zetetic:sqlcipher-android:4.22.0,libsqlcipher.so,x86_64,ready
+org.aomedia.avif.android:avif:1.3.0.841110fd,libavif_android.so,arm64-v8a,ready
+org.aomedia.avif.android:avif:1.3.0.841110fd,libavif_android.so,x86_64,ready
 org.chromium.net:cronet-bundled:500.1.0,libcronet.155.0.8059.16.so,arm64-v8a,ready
 org.chromium.net:cronet-bundled:500.1.0,libcronet.155.0.8059.16.so,x86_64,ready
 org.conscrypt:conscrypt-android:2.10.0,libconscrypt_jni.so,arm64-v8a,ready
 org.conscrypt:conscrypt-android:2.10.0,libconscrypt_jni.so,x86_64,ready
+org.godotengine:godot:4.8.0.stable,libc++_shared.so,arm64-v8a,ready
+org.godotengine:godot:4.8.0.stable,libc++_shared.so,x86_64,ready
+org.godotengine:godot:4.8.0.stable,libgodot_android.so,arm64-v8a,ready
+org.godotengine:godot:4.8.0.stable,libgodot_android.so,x86_64,ready
+org.jellyfin.media3:media3-ffmpeg-decoder:1.9.0+1,libffmpegJNI.so,arm64-v8a,ready
+org.jellyfin.media3:media3-ffmpeg-decoder:1.9.0+1,libffmpegJNI.so,x86_64,ready
 org.maplibre.gl:android-sdk:13.9.0,libmaplibre.so,arm64-v8a,ready
 org.maplibre.gl:android-sdk:13.9.0,libmaplibre.so,x86_64,ready
 org.opencv:opencv:4.14.0,libc++_shared.so,arm64-v8a,ready
@@ -315,17 +608,37 @@ org.pytorch:pytorch_android_lite:2.1.0,libfbjni.so,arm64-v8a,pages + relro
 org.pytorch:pytorch_android_lite:2.1.0,libfbjni.so,x86_64,pages + shared + relro
 org.pytorch:pytorch_android_lite:2.1.0,libpytorch_jni_lite.so,arm64-v8a,pages + shared + relro
 org.pytorch:pytorch_android_lite:2.1.0,libpytorch_jni_lite.so,x86_64,pages + shared + relro
+org.pytorch:pytorch_android_torchvision:2.1.0,libpytorch_vision_jni.so,arm64-v8a,pages + shared
+org.pytorch:pytorch_android_torchvision:2.1.0,libpytorch_vision_jni.so,x86_64,pages + shared
+org.signal:argon2:13.1,libargon2.so,arm64-v8a,relro
+org.signal:argon2:13.1,libargon2.so,x86_64,pages + shared
 org.signal:libsignal-android:0.86.5,libsignal_jni.so,arm64-v8a,ready
 org.signal:libsignal-android:0.86.5,libsignal_jni.so,x86_64,ready
 org.signal:libsignal-android:0.86.5,libsignal_jni_testing.so,arm64-v8a,ready
 org.signal:libsignal-android:0.86.5,libsignal_jni_testing.so,x86_64,ready
 org.tensorflow:tensorflow-android:1.13.1,libtensorflow_inference.so,arm64-v8a,relro
 org.tensorflow:tensorflow-android:1.13.1,libtensorflow_inference.so,x86_64,pages + shared + relro
+org.tensorflow:tensorflow-lite-select-tf-ops:2.16.1,libtensorflowlite_flex_jni.so,arm64-v8a,pages + relro
+org.tensorflow:tensorflow-lite-select-tf-ops:2.16.1,libtensorflowlite_flex_jni.so,x86_64,pages + shared
+org.tensorflow:tensorflow-lite-task-audio:0.4.4,libtask_audio_jni.so,arm64-v8a,pages + shared + relro
+org.tensorflow:tensorflow-lite-task-audio:0.4.4,libtask_audio_jni.so,x86_64,pages + relro
+org.tensorflow:tensorflow-lite-task-text:0.4.4,libtask_text_jni.so,arm64-v8a,pages
+org.tensorflow:tensorflow-lite-task-text:0.4.4,libtask_text_jni.so,x86_64,pages + shared + relro
+org.tensorflow:tensorflow-lite-task-vision-play-services:0.4.4,libtask_vision_jni_gms.so,arm64-v8a,pages + relro
+org.tensorflow:tensorflow-lite-task-vision-play-services:0.4.4,libtask_vision_jni_gms.so,x86_64,pages
+org.tensorflow:tensorflow-lite-task-vision:0.4.4,libtask_vision_jni.so,arm64-v8a,pages
+org.tensorflow:tensorflow-lite-task-vision:0.4.4,libtask_vision_jni.so,x86_64,pages + shared + relro
 org.videolan.android:libvlc-all:3.7.8,libc++_shared.so,arm64-v8a,ready
 org.videolan.android:libvlc-all:3.7.8,libc++_shared.so,x86_64,ready
 org.videolan.android:libvlc-all:3.7.8,libvlc.so,arm64-v8a,ready
 org.videolan.android:libvlc-all:3.7.8,libvlc.so,x86_64,ready
 org.videolan.android:libvlc-all:3.7.8,libvlcjni.so,arm64-v8a,ready
 org.videolan.android:libvlc-all:3.7.8,libvlcjni.so,x86_64,ready
+org.whispersystems:curve25519-android:0.5.0,libcurve25519.so,arm64-v8a,relro
+org.whispersystems:curve25519-android:0.5.0,libcurve25519.so,x86_64,pages + shared + relro
+org.whispersystems:signal-client-android:0.14.0,libsignal_jni.so,arm64-v8a,pages + relro
+org.whispersystems:signal-client-android:0.14.0,libsignal_jni.so,x86_64,pages + shared
 pl.droidsonroids.gif:android-gif-drawable:1.2.34,libpl_droidsonroids_gif.so,arm64-v8a,ready
 pl.droidsonroids.gif:android-gif-drawable:1.2.34,libpl_droidsonroids_gif.so,x86_64,ready
+software.aws.chimesdk:amazon-chime-sdk-media:0.25.4,libamazon_chime_media_client.so,arm64-v8a,ready
+software.aws.chimesdk:amazon-chime-sdk-media:0.25.4,libc++_shared.so,arm64-v8a,ready
