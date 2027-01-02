@@ -9,6 +9,10 @@ defaults:
   - scope: { path: "" }
     values:
       image: /img/card.png
+  - scope: { path: "libraries.md" }
+    values:
+      title: "Which Android libraries support 16 KB pages? List by .so file"
+      description: Old and newest version of 66 packages, measured. Which .so files an update fixes, and what to do with the 13 packages where it does not.
   - scope: { path: "sqlcipher.md" }
     values:
       title: "libsqlcipher.so and 16 KB pages: what to do, and a test you can repeat"

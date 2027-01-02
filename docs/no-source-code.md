@@ -27,7 +27,7 @@ Android 16 and later can still start an app with old libraries on a phone with 1
 
 ## Try these first. They are free
 
-1. **Update the library.** Many makers published a 16 KB version in 2025. Look in the release notes, and check the new version before you build: the newest one is not always ready. The fixed version can also have another name: [SQLCipher](sqlcipher.md) does. If your app is made with Unity, see [which update fixes each file](unity.md).
+1. **Update the library.** Many makers published a 16 KB version in 2025. Look in the release notes, and check the new version before you build: the newest one is not always ready. We measured [the newest version of 66 packages](libraries.md): 53 are ready. The fixed version can also have another name: [SQLCipher](sqlcipher.md) does. If your app is made with Unity, see [which update fixes each file](unity.md).
 2. **Find out who brings it.** Often the library comes from another dependency. `./gradlew app:dependencies` shows the tree. Updating that one may be enough.
 3. **Remove it,** if your app no longer needs it.
 4. **Is it open source?** Compile it yourself with NDK r28 or newer, which uses 16 KB by default. With an older NDK, add `-Wl,-z,max-page-size=16384`.
