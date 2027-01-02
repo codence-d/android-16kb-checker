@@ -188,7 +188,9 @@ The lists, file by file: [newest versions](newest.csv), 2 January 2027, and [old
 
 ## No version, no replacement, no source code
 
-[SoFold](https://codence-d.itch.io/sofold) is our paid tool, $19 once. It moves the library until it fits in 16 KB pages, without its source code. Try the free ways above first. Then open your file in the [checker](./): it says, before you pay, if SoFold can fix it. We ran it on the 99 failing files of the rows from `libonnxruntime_extensions4j_jni.so` to `libcardioDecider.so`: all 99 pass the same check afterwards. We did not load those in an app. We have not tested it on a real phone or in Play Console. [What it can and cannot do, with the results](no-source-code.md). Change a library only if its license lets you.
+[SoFold](https://codence-d.itch.io/sofold) is our paid tool, $19 once. It moves the library until it fits in 16 KB pages, without its source code. Try the free ways above first. Then open your file in the [checker](./): it says, before you pay, if SoFold can fix it. [What it can and cannot do, with the results](no-source-code.md). Change a library only if its license lets you.
+
+We ran SoFold on the 99 failing files of the rows from `libonnxruntime_extensions4j_jni.so` to `libcardioDecider.so`, and loaded them in Google's own emulator: Android 17, 16 KB pages, compatibility mode off. **Before, 0 of 99 loaded. After, 97.** The other two are the `libopencv_java4.so` of `opencv-contrib`: they ask for a function that their package does not bring, with or without SoFold. To load is not the same as to work: we did not run these 97 in an app, and the emulator translates the arm64 ones. We have not tested SoFold on a real phone or in Play Console.
 
 ---
 
